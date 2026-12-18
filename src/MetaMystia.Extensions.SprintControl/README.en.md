@@ -8,11 +8,11 @@ Adjust the daytime speed-up multiplier while moving.
 
 - Game: `RELEASE 4.4.0e`
 - BepInEx: 6 IL2CPP
-- MetaMystia: `0.29.0` or newer
+- MetaMystia: `0.31.3` or newer
 
 ## Installation
 
-Place `MetaMystia.Extensions.SprintControl-v1.0.0.dll` directly in:
+Place `MetaMystia.Extensions.SprintControl-v2.0.0.dll` directly in:
 
 ```text
 BepInEx/plugins/

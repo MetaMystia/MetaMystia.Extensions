@@ -14,7 +14,7 @@ MetaMystia.Extensions 以独立 BepInEx 插件的形式在 MetaMystia 基础上�
 
 | 模块 | 功能 | 最低 MetaMystia 版本 | 安装与使用 |
 | --- | --- | --- | --- |
-| SprintControl | 调整白天加速走时的加速倍率 | 0.29.0 | [查看模块说明](src/MetaMystia.Extensions.SprintControl/README.md) |
+| SprintControl | 调整白天加速走时的加速倍率 | 0.31.3 | [查看模块说明](src/MetaMystia.Extensions.SprintControl/README.md) |
 
 每个模块都可以独立安装和运行。
 
@@ -41,9 +41,9 @@ MetaMystia.Extensions 以独立 BepInEx 插件的形式在 MetaMystia 基础上�
 
 | 模块 | 最低 MetaMystia 版本 |
 | --- | --- |
-| SprintControl | 0.29.0 |
+| SprintControl | 0.31.3 |
 
-当前源码使用 MetaMystia `0.29.5` 编译。MetaMystia 接口发生变化时，相关模块会同步更新适配。
+当前源码使用 MetaMystia `0.32.0` 编译。MetaMystia 接口发生变化时，相关模块会同步更新适配。
 
 ## 开发
 

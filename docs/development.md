@@ -69,10 +69,10 @@ MetaMystia v0.19.1
 功能模块可以声明更高要求。SprintControl 使用：
 
 ```text
-MetaMystia v0.29.0
+MetaMystia v0.31.3
 ```
 
-依据：提交 `d022c17` 重构网络层，引入当前 `Client.SendMotion(Motion)`、`Motion.Speed` 和 `Motion.Sprinting` 语义，首个包含该提交的正式标签为 `v0.29.0`。
+依据：提交 `d52b114` 重写控制台并更改命令补全接口，首个包含该提交的正式标签为 `v0.31.3`。
 
 新增模块必须根据实际依赖的 MetaMystia API 声明独立最低版本，不能复制 SprintControl 的版本要求。
 

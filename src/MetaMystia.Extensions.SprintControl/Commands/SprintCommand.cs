@@ -17,8 +17,11 @@ internal static class SprintCommand
         var multiplierArgument = new Argument<string>("multiplier", () => "")
         {
             Arity = ArgumentArity.ZeroOrOne,
-            Description = SprintLocalization.Get(SprintText.ArgumentDescription)
-        };
+            Description = SprintLocalization.Get(
+                SprintText.ArgumentHint,
+                SprintMath.FormatMultiplier(SprintMath.MinMultiplier),
+                SprintMath.FormatMultiplier(SprintMath.MaxMultiplier))
+        }.AddCompletions("reset", "1", "1.5", "2", "2.5", "3");
         var sprintCommand = new Command("sprint", SprintLocalization.Get(SprintText.CommandDescription))
         {
             multiplierArgument
@@ -26,14 +29,6 @@ internal static class SprintCommand
         sprintCommand.SetHandler(context => Handle(context, multiplierArgument, plugin));
 
         root.AddCommand(sprintCommand);
-        CommandRegistry.RegisterCompletions("sprint", 0, "reset", "1", "1.5", "2", "2.5", "3");
-        CommandRegistry.RegisterHint(
-            "sprint",
-            0,
-            SprintLocalization.Get(
-                SprintText.ArgumentHint,
-                SprintMath.FormatMultiplier(SprintMath.MinMultiplier),
-                SprintMath.FormatMultiplier(SprintMath.MaxMultiplier)));
     }
 
     private static void Handle(

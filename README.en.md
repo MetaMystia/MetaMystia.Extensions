@@ -14,7 +14,7 @@ MetaMystia.Extensions adds optional features as independent BepInEx plugins. Ins
 
 | Module | Feature | Minimum MetaMystia | Documentation |
 | --- | --- | --- | --- |
-| SprintControl | Adjust the daytime speed-up multiplier while moving | 0.29.0 | [Module guide](src/MetaMystia.Extensions.SprintControl/README.en.md) |
+| SprintControl | Adjust the daytime speed-up multiplier while moving | 0.31.3 | [Module guide](src/MetaMystia.Extensions.SprintControl/README.en.md) |
 
 Every player-facing module is an independent plugin and runs on its own.
 
@@ -41,9 +41,9 @@ Each module ships as one versioned DLL and works when placed directly in `BepInE
 
 | Module | Minimum MetaMystia |
 | --- | --- |
-| SprintControl | 0.29.0 |
+| SprintControl | 0.31.3 |
 
-The current source builds against MetaMystia `0.29.5`. Modules will be updated alongside relevant MetaMystia interface changes.
+The current source builds against MetaMystia `0.32.0`. Modules will be updated alongside relevant MetaMystia interface changes.
 
 ## Development
 

@@ -12,7 +12,7 @@ namespace MetaMystia.Extensions.SprintControl;
 [BepInDependency("MetaMystia", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
-    private static readonly SemanticVersioning.Version MinimumMetaMystiaVersion = new(0, 29, 0);
+    private static readonly SemanticVersioning.Version MinimumMetaMystiaVersion = new(0, 31, 3);
 
     internal static Plugin Instance { get; private set; } = null!;
 
