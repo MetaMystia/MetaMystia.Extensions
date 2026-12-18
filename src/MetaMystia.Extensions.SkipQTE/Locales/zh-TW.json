@@ -1,0 +1,11 @@
+{
+  "OnlineDisabled": "正在連線或已連線至多人服務，SkipQTE 已停用；中斷連線後恢復。",
+  "UnsupportedGameVersion": "目前遊戲版本 {0} 不受支援；SkipQTE 僅適用於 {1}。",
+  "ConfigDescription": "是否啟用跳過烹飪音遊及相關增益。",
+  "CommandDescription": "切換或設定跳過烹飪音遊",
+  "CommandArgument": "on 或 off；省略時切換",
+  "Enabled": "SkipQTE 已啟用。",
+  "Disabled": "SkipQTE 已關閉。",
+  "InvalidArgument": "請輸入 /skipqte、/skipqte on 或 /skipqte off。",
+  "ConfigSaveFailed": "無法儲存 SkipQTE 設定，請檢查設定目錄的寫入權限。"
+}

@@ -1,0 +1,11 @@
+{
+  "OnlineDisabled": "멀티플레이에 연결 중이거나 연결되어 있으면 SkipQTE가 비활성화됩니다. 연결을 끊으면 다시 활성화됩니다.",
+  "UnsupportedGameVersion": "게임 버전 {0}은 지원되지 않습니다. SkipQTE는 {1}에서만 사용할 수 있습니다.",
+  "ConfigDescription": "요리 리듬 게임 건너뛰기와 관련 버프의 사용 여부입니다.",
+  "CommandDescription": "요리 리듬 게임 건너뛰기를 전환하거나 설정합니다",
+  "CommandArgument": "on 또는 off; 생략하면 전환",
+  "Enabled": "SkipQTE를 켰습니다.",
+  "Disabled": "SkipQTE를 껐습니다.",
+  "InvalidArgument": "/skipqte, /skipqte on 또는 /skipqte off를 입력하세요.",
+  "ConfigSaveFailed": "SkipQTE 설정을 저장할 수 없습니다. 설정 폴더의 쓰기 권한을 확인하세요."
+}

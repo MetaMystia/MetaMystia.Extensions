@@ -1,0 +1,11 @@
+{
+  "OnlineDisabled": "マルチプレイへの接続中は SkipQTE が無効になります。切断後に再び有効になります。",
+  "UnsupportedGameVersion": "ゲームバージョン {0} はサポートされていません。SkipQTE は {1} にのみ対応しています。",
+  "ConfigDescription": "料理音ゲーのスキップと関連バフを有効にするかどうか。",
+  "CommandDescription": "料理音ゲーのスキップを切り替えまたは設定",
+  "CommandArgument": "on または off。省略すると切り替わります",
+  "Enabled": "SkipQTE を有効にしました。",
+  "Disabled": "SkipQTE を無効にしました。",
+  "InvalidArgument": "/skipqte、/skipqte on、または /skipqte off を入力してください。",
+  "ConfigSaveFailed": "SkipQTE の設定を保存できませんでした。設定フォルダーの書き込み権限を確認してください。"
+}

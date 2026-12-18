@@ -1,4 +1,4 @@
-
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
@@ -14,6 +14,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaMystia.Extensions.AddonKit.Tests", "tests\MetaMystia.Extensions.AddonKit.Tests\MetaMystia.Extensions.AddonKit.Tests.csproj", "{41E4D8AB-2C09-41F3-8AE3-D2134ECE6D77}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaMystia.Extensions.SprintControl.Tests", "tests\MetaMystia.Extensions.SprintControl.Tests\MetaMystia.Extensions.SprintControl.Tests.csproj", "{32C33DFC-95F9-4B56-BC32-CBE9A6195506}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaMystia.Extensions.SkipQTE", "src\MetaMystia.Extensions.SkipQTE\MetaMystia.Extensions.SkipQTE.csproj", "{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetaMystia.Extensions.SkipQTE.Tests", "tests\MetaMystia.Extensions.SkipQTE.Tests\MetaMystia.Extensions.SkipQTE.Tests.csproj", "{ACA3135D-FD3F-4C20-9626-165F24096C89}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -73,6 +77,30 @@ Global
 		{32C33DFC-95F9-4B56-BC32-CBE9A6195506}.Release|x64.Build.0 = Release|Any CPU
 		{32C33DFC-95F9-4B56-BC32-CBE9A6195506}.Release|x86.ActiveCfg = Release|Any CPU
 		{32C33DFC-95F9-4B56-BC32-CBE9A6195506}.Release|x86.Build.0 = Release|Any CPU
+		{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}.Debug|x64.Build.0 = Debug|Any CPU
+		{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}.Debug|x86.Build.0 = Debug|Any CPU
+		{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}.Release|x64.ActiveCfg = Release|Any CPU
+		{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}.Release|x64.Build.0 = Release|Any CPU
+		{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}.Release|x86.ActiveCfg = Release|Any CPU
+		{672DA254-94BF-4F48-8DF7-DE3CB2D3BFE6}.Release|x86.Build.0 = Release|Any CPU
+		{ACA3135D-FD3F-4C20-9626-165F24096C89}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ACA3135D-FD3F-4C20-9626-165F24096C89}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ACA3135D-FD3F-4C20-9626-165F24096C89}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{ACA3135D-FD3F-4C20-9626-165F24096C89}.Debug|x64.Build.0 = Debug|Any CPU
+		{ACA3135D-FD3F-4C20-9626-165F24096C89}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{ACA3135D-FD3F-4C20-9626-165F24096C89}.Debug|x86.Build.0 = Debug|Any CPU
+		{ACA3135D-FD3F-4C20-9626-165F24096C89}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ACA3135D-FD3F-4C20-9626-165F24096C89}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ACA3135D-FD3F-4C20-9626-165F24096C89}.Release|x64.ActiveCfg = Release|Any CPU
+		{ACA3135D-FD3F-4C20-9626-165F24096C89}.Release|x64.Build.0 = Release|Any CPU
+		{ACA3135D-FD3F-4C20-9626-165F24096C89}.Release|x86.ActiveCfg = Release|Any CPU
+		{ACA3135D-FD3F-4C20-9626-165F24096C89}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
