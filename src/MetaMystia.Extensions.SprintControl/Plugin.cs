@@ -60,6 +60,7 @@ public sealed class Plugin : BasePlugin
         CommandRegistrationBridge.InstallProjectLink(harmony);
         MetaMystiaExtensionStatus.Register(harmony, "SprintControl");
         harmony.PatchAll(typeof(Plugin).Assembly);
+        AddonTelemetry.ReportRun("SprintControl", MyPluginInfo.PLUGIN_VERSION);
         Log.LogInfo($"Sprint multiplier: {SprintMath.FormatMultiplier(SprintMultiplier)}");
     }
 

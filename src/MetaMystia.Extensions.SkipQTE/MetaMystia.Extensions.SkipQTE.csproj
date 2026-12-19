@@ -2,7 +2,7 @@
   <PropertyGroup>
     <AssemblyName>MetaMystia.Extensions.SkipQTE</AssemblyName>
     <RootNamespace>MetaMystia.Extensions.SkipQTE</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <OutputPath Condition="'$(DeployToGame)' != 'false' and '$(Configuration)' == 'Release'">$(BepInExPath)/plugins</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>

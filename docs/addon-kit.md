@@ -69,6 +69,16 @@ MetaMystia v0.29.5 loaded with 1 rex pack, 1 extension
 
 该能力要求 MetaMystia `0.26.7` 或更高版本；使用它的模块必须据此声明最低版本。
 
+## 使用统计
+
+```csharp
+AddonTelemetry.ReportRun("MyModule", MyPluginInfo.PLUGIN_VERSION);
+```
+
+模块加载成功时，通过MetaMystia上报一次`Run`事件。事件类别为`Extensions.<模块名>`，详情为模块版本。该事件遵循MetaMystia的启动统计开关；较旧的MetaMystia没有对应接口时不会上报，也不影响模块功能。
+
+使用此能力的模块应从同一源码快照构建并一起更新，以确保共用的AddonKit包含该接口。
+
 ## 本地化
 
 ```csharp

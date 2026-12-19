@@ -12,7 +12,7 @@ Skip the cooking rhythm game during service and maintain the instant evaluation,
 
 ## Installation
 
-Place `MetaMystia.Extensions.SkipQTE-v1.0.0.dll` in `BepInEx/plugins/`.
+Place `MetaMystia.Extensions.SkipQTE-v1.0.1.dll` in `BepInEx/plugins/`.
 
 ## Commands
 

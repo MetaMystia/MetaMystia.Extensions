@@ -12,7 +12,7 @@ Adjust the daytime speed-up multiplier while moving.
 
 ## Installation
 
-Place `MetaMystia.Extensions.SprintControl-v2.0.0.dll` directly in:
+Place `MetaMystia.Extensions.SprintControl-v2.0.1.dll` directly in:
 
 ```text
 BepInEx/plugins/

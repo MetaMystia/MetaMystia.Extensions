@@ -12,7 +12,7 @@
 
 ## 安装
 
-将 `MetaMystia.Extensions.SprintControl-v2.0.0.dll` 直接放入：
+将 `MetaMystia.Extensions.SprintControl-v2.0.1.dll` 直接放入：
 
 ```text
 BepInEx/plugins/

@@ -2,7 +2,7 @@
   <PropertyGroup>
     <AssemblyName>MetaMystia.Extensions.SprintControl</AssemblyName>
     <RootNamespace>MetaMystia.Extensions.SprintControl</RootNamespace>
-    <Version>2.0.0</Version>
+    <Version>2.0.1</Version>
     <OutputPath Condition="'$(DeployToGame)' != 'false' and '$(Configuration)' == 'Release'">$(BepInExPath)/plugins</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>

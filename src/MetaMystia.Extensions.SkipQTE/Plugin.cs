@@ -64,5 +64,6 @@ public sealed class Plugin : BasePlugin
         CommandRegistrationBridge.InstallProjectLink(harmony);
         MetaMystiaExtensionStatus.Register(harmony, "SkipQTE");
         harmony.PatchAll(typeof(Plugin).Assembly);
+        AddonTelemetry.ReportRun("SkipQTE", MyPluginInfo.PLUGIN_VERSION);
     }
 }

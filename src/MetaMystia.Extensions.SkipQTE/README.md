@@ -12,7 +12,7 @@
 
 ## 安装
 
-将 `MetaMystia.Extensions.SkipQTE-v1.0.0.dll` 放入 `BepInEx/plugins/`。
+将 `MetaMystia.Extensions.SkipQTE-v1.0.1.dll` 放入 `BepInEx/plugins/`。
 
 ## 命令
 

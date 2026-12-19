@@ -18,6 +18,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Analytics/AddonTelemetry.cs"
+             Link="AddonTelemetry.cs" />
     <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Localization/LocalizationCatalog.cs"
              Link="LocalizationCatalog.cs" />
     <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Commands/ProjectLinkCommand.cs"
