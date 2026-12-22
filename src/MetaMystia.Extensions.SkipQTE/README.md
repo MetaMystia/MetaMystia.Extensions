@@ -8,11 +8,11 @@
 
 - 游戏：与所用 MetaMystia 版本兼容
 - BepInEx：6 IL2CPP
-- MetaMystia：`0.31.3` 或更高
+- MetaMystia：`0.32.0` 或更高
 
 ## 安装
 
-将 `MetaMystia.Extensions.SkipQTE-v1.1.0.dll` 放入 `BepInEx/plugins/`。
+将 `MetaMystia.Extensions.SkipQTE-v2.0.0.dll` 放入 `BepInEx/plugins/`。
 
 ## 命令
 

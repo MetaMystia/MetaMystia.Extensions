@@ -3,10 +3,9 @@
     <AssemblyName>MetaMystia.Extensions.AddonKit</AssemblyName>
     <RootNamespace>MetaMystia.Extensions.AddonKit</RootNamespace>
     <Version>1.0.0</Version>
-    <!-- Stable identity keeps all embedded copies on the same AddonKit static state. -->
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <RequiresMetaMystia>true</RequiresMetaMystia>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
 
   <ItemGroup>
@@ -50,9 +49,4 @@
       <Private>false</Private>
     </Reference>
   </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Include="Locales/*.json" />
-  </ItemGroup>
-
 </Project>

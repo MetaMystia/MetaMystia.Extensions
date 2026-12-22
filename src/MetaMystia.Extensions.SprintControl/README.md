@@ -8,11 +8,11 @@
 
 - 游戏：与所用 MetaMystia 版本兼容
 - BepInEx：6 IL2CPP
-- MetaMystia：`0.31.3` 或更高
+- MetaMystia：`0.32.0` 或更高
 
 ## 安装
 
-将 `MetaMystia.Extensions.SprintControl-v2.0.2.dll` 直接放入：
+将 `MetaMystia.Extensions.SprintControl-v3.0.0.dll` 直接放入：
 
 ```text
 BepInEx/plugins/

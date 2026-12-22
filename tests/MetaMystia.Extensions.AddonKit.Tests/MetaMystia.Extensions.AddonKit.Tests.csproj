@@ -18,13 +18,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Analytics/AddonTelemetry.cs"
+    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/Commands/OptionalArgumentCompletion.cs" Link="OptionalArgumentCompletion.cs" />
+    <Compile Include="../../src/MetaMystia.Extensions.SprintControl/Core/SprintMath.cs" Link="SprintMath.cs" />
+    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/Shared/AddonSharedState.cs" Link="AddonSharedState.cs" />
+    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/Telemetry/AddonTelemetry.cs"
              Link="AddonTelemetry.cs" />
-    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Localization/LocalizationCatalog.cs"
+    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/Localization/LocalizationCatalog.cs"
              Link="LocalizationCatalog.cs" />
-    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Commands/ProjectLinkCommand.cs"
+    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/ProjectLink/ProjectLinkCommand.cs"
              Link="ProjectLinkCommand.cs" />
-    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Status/ExtensionStatusFormatting.cs"
+    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/Status/ExtensionStatusFormatting.cs"
              Link="ExtensionStatusFormatting.cs" />
     <None Include="../../src/MetaMystia.Extensions.AddonKit/Locales/*.json"
           Link="Locales/%(Filename)%(Extension)"

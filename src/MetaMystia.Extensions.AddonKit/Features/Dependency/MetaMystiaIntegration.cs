@@ -7,7 +7,7 @@ namespace MetaMystia.Extensions.AddonKit;
 public static class MetaMystiaIntegration
 {
     public const string PluginGuid = "MetaMystia";
-    public static readonly SemanticVersioning.Version MinimumMetaMystiaVersion = new(0, 19, 1);
+    public static readonly SemanticVersioning.Version MinimumMetaMystiaVersion = new(0, 32, 0);
 
     public static bool EnsureAvailable(BasePlugin plugin, string addonName) =>
         EnsureAvailable(plugin, addonName, MinimumMetaMystiaVersion);

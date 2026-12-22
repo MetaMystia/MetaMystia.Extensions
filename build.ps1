@@ -29,11 +29,6 @@ $moduleArtifacts = @(
         if ($files.Count -ne 1 -or $files[0].Name -notmatch "-v.+\.dll$") {
             throw "Module artifact must be exactly one versioned DLL: $($moduleDirectory.FullName)"
         }
-        $artifactText = [Text.Encoding]::Latin1.GetString(
-            [IO.File]::ReadAllBytes($files[0].FullName))
-        if (-not $artifactText.Contains("costura.metamystia.extensions.addonkit.dll.compressed")) {
-            throw "Embedded AddonKit payload is missing: $($files[0].FullName)"
-        }
         $files[0]
     }
 )

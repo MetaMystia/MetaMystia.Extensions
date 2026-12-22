@@ -17,20 +17,9 @@
 - 五种语言加载与回退；
 - MetaMystia System.CommandLine 命令注册桥。
 
-AddonKit 不是 BepInEx 插件。它通过 Costura 嵌入每个功能模块。
+AddonKit 不是 BepInEx 插件。模块通过构建标志选择所需源码和资源，将其编译进模块 DLL；未启用的能力不会随模块分发。能力之间的依赖由构建配置处理。
 
-AddonKit 是内嵌私有依赖。其程序集身份固定为 `1.0.0.0`，让所有模块在默认加载上下文中复用同一份 AddonKit 静态状态。`Version` 用于记录发布版本，不作为源码接口兼容性的判断依据。
-
-AddonKit 发生变化后，先使用现有模块执行构建、测试和行为审查，再逐个模块判断是否需要修改和发版：
-
-- 纯新增接口且模块未使用：现有模块源码和已发布二进制都可继续使用，不要求跟版。
-- 模块使用新增或修改后的接口：重建并测试该模块，按需要发布新版本。
-- 共享行为发生变化：检查使用该行为的模块。需要采用新行为时，重建并发布对应模块。
-- 接口发生破坏性变化：更新所有直接受影响的模块，并在同一发布批次中一起验证。
-
-每次模块发版时，该模块必须与当时选定的 AddonKit 从同一源码快照构建。多个模块经过共同验证时，仍应分别发布，并在兼容性说明中注明建议搭配的模块版本。未纳入本次发布的模块可以保留原版本，无需为了存在 AddonKit 改动而强制重发。
-
-用户混装不同模块版本时，可能同时存在旧、新内嵌副本；支持范围限定在已验证可共同工作的版本组合。文档和发布说明应明确推荐搭配的模块版本。
+命令注册、状态和缺少依赖提示需要跨模块共享状态，因此各模块编入的公共代码使用同一份进程内状态。各模块仍可独立发布，不要求其他模块为此递增版本。
 
 ### 功能模块
 
@@ -39,8 +28,7 @@ AddonKit 发生变化后，先使用现有模块执行构建、测试和行为�
 - `[BepInPlugin]` 元数据；
 - MetaMystia 最低版本；
 - Harmony 补丁；
-- 命令；
-- 配置；
+- 按需提供的命令和配置；
 - 本地化文件；
 - 测试。
 
@@ -48,48 +36,24 @@ AddonKit 发生变化后，先使用现有模块执行构建、测试和行为�
 
 ## 分发约定
 
-玩家只安装功能模块 DLL。以下程序集不会单独分发：
-
-- `MetaMystia.Extensions.AddonKit`
-- MetaMystia 已有依赖
-- BepInEx 已有依赖
-
-模块使用 `FodyWeavers.xml` 中的 Costura 配置嵌入 AddonKit。
+玩家只安装功能模块 DLL。AddonKit 源码按功能直接编译进模块，不单独分发程序集。MetaMystia 和 BepInEx 的程序集由运行环境提供。
 
 ## 最低版本
 
-`MetaMystiaIntegration.MinimumMetaMystiaVersion` 表示 AddonKit 基础能力的最低要求：
+`MetaMystiaIntegration.MinimumMetaMystiaVersion` 表示 AddonKit 基础能力的最低要求：MetaMystia `0.32.0`。
 
-```text
-MetaMystia v0.19.1
-```
-
-依据：提交 `86f358a` 引入当前 `GeneralCommands.Register(RootCommand)` 命令体系，首个包含该提交的正式标签为 `v0.19.1`。
-
-功能模块可以声明更高要求。SprintControl 使用：
-
-```text
-MetaMystia v0.31.3
-```
-
-依据：提交 `d52b114` 重写控制台并更改命令补全接口，首个包含该提交的正式标签为 `v0.31.3`。
-
-新增模块必须根据实际依赖的 MetaMystia API 声明独立最低版本，不能复制 SprintControl 的版本要求。
-
-AddonKit 的基础门槛为 `v0.19.1`，但可选能力有各自门槛。例如扩展状态栏使用 `PluginManager.Label` getter，要求 MetaMystia `v0.26.7` 或更高。
 
 ## 新增模块
 
 1. 在 `src/` 下新建 `MetaMystia.Extensions.<Module>` 项目。
-2. 引用 `MetaMystia.Extensions.AddonKit`。
-3. 添加独立 `[BepInPlugin]` GUID。
-4. 将 MetaMystia 声明为软依赖，并在 `Load()` 中调用版本检查。
-5. 通过 `CommandRegistrationBridge.Install()` 注册命令。
-6. 使用 `LocalizationCatalog<T>` 加载五份内嵌语言文件。
-7. 为纯逻辑添加测试。
-8. 配置 Costura 嵌入 AddonKit。
-9. 设置 `ExtensionModule`、`ExtensionModuleId` 和 `EmbeddedAssemblyName`，复用根目录的版本化单 DLL 构建流程。
-10. 在根 README 的模块表中登记。
+2. 添加独立 `[BepInPlugin]` GUID。
+3. 将 MetaMystia 声明为软依赖，并在 `Load()` 中调用版本检查。
+4. 需要命令时，通过 `CommandRegistrationBridge.Install()` 注册。
+5. 使用 `LocalizationCatalog<T>` 加载五份内嵌语言文件。
+6. 为纯逻辑添加测试。
+7. 在项目中开启所需 AddonKit 功能标志。
+8. 设置 `ExtensionModule` 和 `ExtensionModuleId`，复用根目录的版本化单 DLL 构建流程。
+9. 在根 README 的模块表中登记。
 
 ## 依赖检查
 

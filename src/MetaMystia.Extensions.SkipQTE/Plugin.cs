@@ -40,13 +40,16 @@ public sealed class Plugin : BasePlugin
         LocalizationLoader.LoadEmbedded(Texts, Assembly.GetExecutingAssembly(), "MetaMystia.Extensions.SkipQTE.Locales.");
         Config.SaveOnConfigSet = false;
         _enabled = Config.Bind("General", "Enabled", true, Texts.Get(AddonLanguage.English, Text.ConfigDescription));
-        if (!MetaMystiaIntegration.EnsureAvailable(this, MyPluginInfo.PLUGIN_NAME, new(0, 31, 3)))
+        if (!MetaMystiaIntegration.EnsureAvailable(this, MyPluginInfo.PLUGIN_NAME))
             return;
         var harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
         CommandRegistrationBridge.Install(harmony, root => SkipQTECommand.Register(root, this));
+        OptionalArgumentCompletion.Register(harmony, "skipqte", value =>
+            value.Equals("on", StringComparison.OrdinalIgnoreCase) || value.Equals("off", StringComparison.OrdinalIgnoreCase),
+            value => Plugin.Texts.Get(value.Equals("on", StringComparison.OrdinalIgnoreCase) ? Text.Enabled : Text.Disabled));
         CommandRegistrationBridge.InstallProjectLink(harmony);
         MetaMystiaExtensionStatus.Register(harmony, "SkipQTE");
         harmony.PatchAll(typeof(Plugin).Assembly);
-        AddonTelemetry.ReportRun("SkipQTE", MyPluginInfo.PLUGIN_VERSION);
+        AddonTelemetry.ReportRun(harmony, "SkipQTE", MyPluginInfo.PLUGIN_VERSION, Log);
     }
 }

@@ -1,4 +1,46 @@
 <Project>
+  <PropertyGroup>
+    <_AddonKitCore Condition="'$(ExtensionModule)' == 'true'">true</_AddonKitCore>
+    <_AddonKitLanguage Condition="'$(_AddonKitCore)' == 'true' or '$(AddonKitProjectLink)' == 'true'">true</_AddonKitLanguage>
+    <AddonKitCommands Condition="'$(AddonKitProjectLink)' == 'true'">true</AddonKitCommands>
+    <DefineConstants Condition="'$(AddonKitProjectLink)' == 'true'">$(DefineConstants);ADDONKIT_PROJECT_LINK</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_AddonKitCore)' == 'true' or '$(AddonKitCommands)' == 'true'">
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Shared/AddonSharedState.cs" Link="AddonKit/AddonSharedState.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(_AddonKitLanguage)' == 'true'">
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Localization/LocalizationCatalog.cs" Link="AddonKit/LocalizationCatalog.cs" />
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/GameLanguage/GameLanguage.cs" Link="AddonKit/GameLanguage.cs" />
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Shared/AddonLocalization.cs" Link="AddonKit/AddonLocalization.cs" />
+    <EmbeddedResource Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Locales/*.json" LogicalName="MetaMystia.Extensions.AddonKit.Locales.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(_AddonKitCore)' == 'true'">
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Dependency/MetaMystiaIntegration.cs" Link="AddonKit/MetaMystiaIntegration.cs" />
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Dependency/MissingDependencyNotice.cs" Link="AddonKit/MissingDependencyNotice.cs" />
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Status/*.cs" Link="AddonKit/%(Filename)%(Extension)" />
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Telemetry/AddonTelemetry.cs" Link="AddonKit/AddonTelemetry.cs" />
+    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(BepInExPath)/interop/Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(BepInExPath)/interop/UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(BepInExPath)/interop/UnityEngine.TextRenderingModule.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AddonKitCommands)' == 'true'">
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Commands/*.cs" Link="AddonKit/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AddonKitProjectLink)' == 'true'">
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/ProjectLink/ProjectLinkCommand.cs" Link="AddonKit/ProjectLinkCommand.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AddonKitConsole)' == 'true' or '$(AddonKitCommands)' == 'true'">
+    <Reference Include="Unity.TextMeshPro" HintPath="$(BepInExPath)/interop/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="UnityEngine.InputLegacyModule" HintPath="$(BepInExPath)/interop/UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(BepInExPath)/interop/UnityEngine.UI.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AddonKitConsole)' == 'true' or '$(AddonKitCommands)' == 'true'">
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Console/ConsoleNavigationPatch.cs" Link="AddonKit/Console/ConsoleNavigationPatch.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AddonKitConsole)' == 'true'">
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Console/*.cs" Exclude="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Console/ConsoleNavigationPatch.cs" Link="AddonKit/Console/%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <Target Name="ValidateMetaMystiaReferences"
           BeforeTargets="BeforeBuild"
           Condition="'$(RequiresMetaMystia)' == 'true'">
@@ -37,10 +79,8 @@
     <Delete Files="$(TargetPath);$(ModulePdbPath)" />
     <Delete Files="$(TargetDir)$(TargetName).deps.json"
             Condition="'$(Configuration)' == 'Release' and '$(DeployToGame)' != 'false'" />
-    <Delete Files="$(VersionedPdbPath);$(TargetDir)$(EmbeddedAssemblyName).pdb"
+    <Delete Files="$(VersionedPdbPath)"
             Condition="'$(Configuration)' == 'Release' and '$(DeployToGame)' != 'false'" />
-    <Error Condition="'$(Configuration)' == 'Release' and Exists('$(TargetDir)$(EmbeddedAssemblyName).dll')"
-           Text="Costura did not embed $(EmbeddedAssemblyName).dll into $(TargetName)." />
 
     <RemoveDir Directories="$(ModuleArtifactDir)" Condition="'$(DeployToGame)' == 'false'" />
     <MakeDir Directories="$(ModuleArtifactDir)" Condition="'$(DeployToGame)' == 'false'" />

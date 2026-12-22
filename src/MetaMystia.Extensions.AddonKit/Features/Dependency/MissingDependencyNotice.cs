@@ -17,7 +17,8 @@ public sealed class MissingDependencyNotice : MonoBehaviour
         string dependencyName,
         string requiredVersion)
     {
-        MissingDependencyNoticeState.Instance ??= plugin.AddComponent<MissingDependencyNotice>();
+        if (MissingDependencyNoticeState.Instance == null)
+            MissingDependencyNoticeState.Instance = plugin.AddComponent<MissingDependencyNotice>();
         MissingDependencyNoticeState.Requirements[addonName] = (dependencyName, requiredVersion);
     }
 
@@ -113,6 +114,27 @@ public sealed class MissingDependencyNotice : MonoBehaviour
 
 internal static class MissingDependencyNoticeState
 {
-    internal static MissingDependencyNotice? Instance;
-    internal static readonly SortedDictionary<string, (string Dependency, string Version)> Requirements = [];
+    private const string InstanceKey = "MissingDependency.Instance";
+    private const string RequirementsKey = "MissingDependency.Requirements";
+
+    internal static UnityEngine.Object? Instance
+    {
+        get => AddonSharedState.Data.GetValueOrDefault(InstanceKey) as UnityEngine.Object;
+        set
+        {
+            if (value == null) AddonSharedState.Data.Remove(InstanceKey);
+            else AddonSharedState.Data[InstanceKey] = value;
+        }
+    }
+
+    internal static SortedDictionary<string, (string Dependency, string Version)> Requirements
+    {
+        get
+        {
+            var state = AddonSharedState.Data;
+            if (!state.TryGetValue(RequirementsKey, out var value))
+                state[RequirementsKey] = value = new SortedDictionary<string, (string Dependency, string Version)>();
+            return (SortedDictionary<string, (string Dependency, string Version)>)value;
+        }
+    }
 }

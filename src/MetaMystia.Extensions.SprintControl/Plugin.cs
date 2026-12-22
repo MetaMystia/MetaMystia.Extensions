@@ -12,8 +12,6 @@ namespace MetaMystia.Extensions.SprintControl;
 [BepInDependency("MetaMystia", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
-    private static readonly SemanticVersioning.Version MinimumMetaMystiaVersion = new(0, 31, 3);
-
     internal static Plugin Instance { get; private set; } = null!;
 
     private ConfigEntry<float> _sprintMultiplier = null!;
@@ -43,10 +41,7 @@ public sealed class Plugin : BasePlugin
             _sprintMultiplier.Value = SprintMath.DefaultMultiplier;
         }
 
-        if (!MetaMystiaIntegration.EnsureAvailable(
-                this,
-                MyPluginInfo.PLUGIN_NAME,
-                MinimumMetaMystiaVersion))
+        if (!MetaMystiaIntegration.EnsureAvailable(this, MyPluginInfo.PLUGIN_NAME))
         {
             return;
         }
@@ -55,10 +50,15 @@ public sealed class Plugin : BasePlugin
         CommandRegistrationBridge.Install(
             harmony,
             root => SprintCommand.Register(root, this));
+        OptionalArgumentCompletion.Register(harmony, "sprint", value =>
+            value.Equals("reset", StringComparison.OrdinalIgnoreCase) || SprintMath.TryParseMultiplier(value, out _),
+            value => value.Equals("reset", StringComparison.OrdinalIgnoreCase)
+                ? SprintLocalization.Get(SprintText.ResetSuccess, SprintMath.FormatMultiplier(SprintMath.DefaultMultiplier))
+                : SprintLocalization.Get(SprintText.SetSuccess, value));
         CommandRegistrationBridge.InstallProjectLink(harmony);
         MetaMystiaExtensionStatus.Register(harmony, "SprintControl");
         harmony.PatchAll(typeof(Plugin).Assembly);
-        AddonTelemetry.ReportRun("SprintControl", MyPluginInfo.PLUGIN_VERSION);
+        AddonTelemetry.ReportRun(harmony, "SprintControl", MyPluginInfo.PLUGIN_VERSION, Log);
         Log.LogInfo($"Sprint multiplier: {SprintMath.FormatMultiplier(SprintMultiplier)}");
     }
 

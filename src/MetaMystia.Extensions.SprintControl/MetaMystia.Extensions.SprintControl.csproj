@@ -2,7 +2,7 @@
   <PropertyGroup>
     <AssemblyName>MetaMystia.Extensions.SprintControl</AssemblyName>
     <RootNamespace>MetaMystia.Extensions.SprintControl</RootNamespace>
-    <Version>2.0.2</Version>
+    <Version>3.0.0</Version>
     <OutputPath Condition="'$(DeployToGame)' != 'false' and '$(Configuration)' == 'Release'">$(BepInExPath)/plugins</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
@@ -10,13 +10,8 @@
     <RequiresMetaMystiaNetwork>true</RequiresMetaMystiaNetwork>
     <ExtensionModule>true</ExtensionModule>
     <ExtensionModuleId>SprintControl</ExtensionModuleId>
-    <EmbeddedAssemblyName>MetaMystia.Extensions.AddonKit</EmbeddedAssemblyName>
+    <AddonKitProjectLink>true</AddonKitProjectLink>
   </PropertyGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="../MetaMystia.Extensions.AddonKit/MetaMystia.Extensions.AddonKit.csproj"
-                      Private="false" />
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="BepInEx.PluginInfoProps">
@@ -24,13 +19,6 @@
     </PackageReference>
     <PackageReference Include="BepInEx.Unity.IL2CPP">
       <IncludeAssets>compile</IncludeAssets>
-      <PrivateAssets>all</PrivateAssets>
-    </PackageReference>
-    <PackageReference Include="Costura.Fody">
-      <PrivateAssets>all</PrivateAssets>
-      <Private>False</Private>
-    </PackageReference>
-    <PackageReference Include="Fody">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="System.CommandLine">
