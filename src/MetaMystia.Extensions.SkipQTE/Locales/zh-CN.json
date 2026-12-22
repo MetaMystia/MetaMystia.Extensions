@@ -1,5 +1,5 @@
 {
-  "OnlineDisabled": "正在连接或已连接联机服务，SkipQTE 已停用；断开连接后恢复。",
+  "OnlineDisabled": "联机时仍会跳过烹饪音游，持续增益已停用；断开连接后恢复。",
   "UnsupportedGameVersion": "当前游戏版本 {0} 不受支持；SkipQTE 仅适用于 {1}。",
   "ConfigDescription": "是否启用跳过烹饪音游及相关增益。",
   "CommandDescription": "切换或设置跳过烹饪音游",

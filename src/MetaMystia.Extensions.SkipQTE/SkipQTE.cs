@@ -5,10 +5,10 @@ using BepInEx.Unity.IL2CPP.Utils.Collections;
 using HarmonyLib;
 using Il2CppInterop.Runtime;
 
+using Cysharp.Threading.Tasks;
 using GameData.RunTime.Common;
 using MetaMystia.Multiplayer;
 using MetaMystia.UI;
-using NightScene.CookingUtility;
 using NightScene.EventUtility;
 using NightScene.UI;
 using UnityEngine;
@@ -82,16 +82,31 @@ internal static class EventManagerPatch
 [HarmonyPatch(typeof(NightScene.UI.WorkSceneSustainedPannel))]
 internal static class WorkSceneSustainedPannelPatch
 {
+    private static bool _startingCookQte;
+
     [HarmonyPatch(nameof(WorkSceneSustainedPannel.OpenQTEPanelForCook))]
     [HarmonyPrefix]
-    private static bool OpenQTEPanelForCook_Prefix(CookController cookController)
+    private static void OpenQTEPanelForCook_Prefix()
     {
-        if (QTEState.IsOnline() || !Plugin.Instance.Enabled || !Plugin.EnsureGameVersionSupported())
+        _startingCookQte = Plugin.Instance.Enabled && Plugin.EnsureGameVersionSupported();
+    }
+
+    [HarmonyPatch(nameof(WorkSceneSustainedPannel.OpenQTEPanelForCook))]
+    [HarmonyPostfix]
+    private static void OpenQTEPanelForCook_Postfix()
+    {
+        _startingCookQte = false;
+    }
+
+    [HarmonyPatch(nameof(WorkSceneSustainedPannel.OpenQTEPanelInternalAsync))]
+    [HarmonyPrefix]
+    private static bool OpenQTEPanelInternalAsync_Prefix(ref UniTask<float> __result)
+    {
+        if (!_startingCookQte)
             return true;
-        StatusTracker.Instance.AddPerformanceCount();
-        StatusTracker.Instance.AddPerformanceFullComboCount();
-        QTERewardManager.Instance.OnQTESucceeded(-1, false);
-        cookController.StartCookCountDown(1f, false);
+
+        _startingCookQte = false;
+        __result = new UniTask<float>(1f);
         return false;
     }
 }

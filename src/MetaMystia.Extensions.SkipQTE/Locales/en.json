@@ -1,5 +1,5 @@
 {
-  "OnlineDisabled": "SkipQTE is disabled while connecting to or connected to multiplayer. It resumes after disconnecting.",
+  "OnlineDisabled": "Cooking rhythm games are still skipped in multiplayer, but continuous buffs are disabled until you disconnect.",
   "UnsupportedGameVersion": "Game version {0} is not supported; SkipQTE requires {1}.",
   "ConfigDescription": "Whether to skip cooking rhythm games and maintain their buffs.",
   "CommandDescription": "Toggle or set cooking rhythm game skipping",

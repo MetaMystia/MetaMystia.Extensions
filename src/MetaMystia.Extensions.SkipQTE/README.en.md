@@ -12,7 +12,7 @@ Skip the cooking rhythm game during service and maintain the instant evaluation,
 
 ## Installation
 
-Place `MetaMystia.Extensions.SkipQTE-v1.0.1.dll` in `BepInEx/plugins/`.
+Place `MetaMystia.Extensions.SkipQTE-v1.1.0.dll` in `BepInEx/plugins/`.
 
 ## Commands
 
@@ -26,9 +26,9 @@ The setting is saved automatically and persists across restarts.
 
 ## Behavior
 
-- Cooking rhythm games are treated as successful immediately.
+- Cooking rhythm games are treated as successful immediately; the game and MetaMystia handle rewards and cooking as usual.
 - The three buffs remain active during service. If the game temporarily blocks new buffs, they resume when the restriction ends.
 - The module is disabled with a notice when the game version is unsupported.
-- The module is disabled while connecting to or connected to multiplayer, and resumes after disconnecting. A notice appears in the console.
+- Cooking rhythm games are still skipped while connecting to or connected to multiplayer, but continuous buffs are disabled until disconnecting. A notice appears in the console.
 
 [Back to the project](../../README.en.md)
