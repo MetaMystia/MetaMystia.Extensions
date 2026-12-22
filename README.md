@@ -14,8 +14,9 @@ MetaMystia.Extensions 以独立 BepInEx 插件的形式在 MetaMystia 基础上�
 
 | 模块 | 功能 | 最低 MetaMystia 版本 | 安装与使用 |
 | --- | --- | --- | --- |
-| SprintControl | 调整白天加速走时的加速倍率 | 0.31.3 | [查看模块说明](src/MetaMystia.Extensions.SprintControl/README.md) |
-| SkipQTE | 跳过营业时的音游并持续获得相关增益 | 0.31.3 | [查看模块说明](src/MetaMystia.Extensions.SkipQTE/README.md) |
+| SprintControl | 调整白天加速走时的加速倍率 | 0.32.0 | [查看模块说明](src/MetaMystia.Extensions.SprintControl/README.md) |
+| SkipQTE | 跳过营业时的音游并持续获得相关增益 | 0.32.0 | [查看模块说明](src/MetaMystia.Extensions.SkipQTE/README.md) |
+| Give | 调整食材、酒水和料理的数量 | 0.32.0 | [查看模块说明](src/MetaMystia.Extensions.Give/README.md) |
 
 每个模块都可以独立安装和运行。
 
@@ -42,8 +43,9 @@ MetaMystia.Extensions 以独立 BepInEx 插件的形式在 MetaMystia 基础上�
 
 | 模块 | 最低 MetaMystia 版本 |
 | --- | --- |
-| SprintControl | 0.31.3 |
-| SkipQTE | 0.31.3 |
+| SprintControl | 0.32.0 |
+| SkipQTE | 0.32.0 |
+| Give | 0.32.0 |
 
 当前源码使用 MetaMystia `0.32.0` 编译。MetaMystia 接口发生变化时，相关模块会同步更新适配。
 
