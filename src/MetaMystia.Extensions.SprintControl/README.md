@@ -6,13 +6,13 @@
 
 ## 运行要求
 
-- 游戏：`RELEASE 4.4.0e`
+- 游戏：与所用 MetaMystia 版本兼容
 - BepInEx：6 IL2CPP
 - MetaMystia：`0.31.3` 或更高
 
 ## 安装
 
-将 `MetaMystia.Extensions.SprintControl-v2.0.1.dll` 直接放入：
+将 `MetaMystia.Extensions.SprintControl-v2.0.2.dll` 直接放入：
 
 ```text
 BepInEx/plugins/
@@ -38,7 +38,6 @@ MetaMystia 是《东方夜雀食堂》的联机 Mod，本插件只在其基础�
 - 玩家等级、地图效果和其他移动速度修正仍然保留。
 - 动画速度会随最终移动速度变化。
 - 联机时，使用自定义倍率的玩家安装本插件，插件会通过 MetaMystia 现有运动字段传递速度。其他玩家通常可使用标准 MetaMystia；所有玩家应使用相同的 MetaMystia 版本。
-- 游戏版本不匹配时，插件会显示提示，并保持本地速度与联机运动数据不变。
 - 打开菜单或控制台后，输入状态切换期间不会把当前倍率写入非加速状态。
 
 ## 配置

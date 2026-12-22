@@ -13,6 +13,5 @@ internal enum SprintText
     SetSuccess,
     ResetSuccess,
     InvalidMultiplier,
-    ConfigSaveFailed,
-    UnsupportedGameVersion
+    ConfigSaveFailed
 }

@@ -1,6 +1,5 @@
 {
   "OnlineDisabled": "マルチプレイ中も料理音ゲーはスキップされますが、持続バフは切断するまで無効になります。",
-  "UnsupportedGameVersion": "ゲームバージョン {0} はサポートされていません。SkipQTE は {1} にのみ対応しています。",
   "ConfigDescription": "料理音ゲーのスキップと関連バフを有効にするかどうか。",
   "CommandDescription": "料理音ゲーのスキップを切り替えまたは設定",
   "CommandArgument": "on または off。省略すると切り替わります",

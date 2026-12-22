@@ -6,13 +6,13 @@ Adjust the daytime speed-up multiplier while moving.
 
 ## Requirements
 
-- Game: `RELEASE 4.4.0e`
+- Game: a version compatible with the installed MetaMystia version
 - BepInEx: 6 IL2CPP
 - MetaMystia: `0.31.3` or newer
 
 ## Installation
 
-Place `MetaMystia.Extensions.SprintControl-v2.0.1.dll` directly in:
+Place `MetaMystia.Extensions.SprintControl-v2.0.2.dll` directly in:
 
 ```text
 BepInEx/plugins/
@@ -38,7 +38,6 @@ The accepted range is `0.1` to `10`. Changes apply immediately and persist acros
 - Preserves player level, map effects, and other movement modifiers.
 - Animation speed follows the resulting movement speed.
 - In multiplayer, the player using a custom multiplier installs the plugin. Other players should generally be able to use standard MetaMystia. All players should use the same MetaMystia version.
-- If the game version does not match, the plugin shows a notice and leaves local movement and network motion data unchanged.
 - While menus or the console are open, the plugin avoids writing the multiplier into a non-sprinting state.
 
 ## Configuration

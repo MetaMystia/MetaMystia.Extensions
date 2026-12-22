@@ -9,6 +9,5 @@
   "SetSuccess": "Speed-up multiplier set to {0}.",
   "ResetSuccess": "Speed-up multiplier restored to {0}.",
   "InvalidMultiplier": "Invalid speed-up multiplier \"{0}\". Enter {1}–{2}, or reset.",
-  "ConfigSaveFailed": "Could not save the speed-up multiplier. Check write access to the BepInEx/config directory.",
-  "UnsupportedGameVersion": "Game version {0} is not supported. The speed-up multiplier requires {1}."
+  "ConfigSaveFailed": "Could not save the speed-up multiplier. Check write access to the BepInEx/config directory."
 }

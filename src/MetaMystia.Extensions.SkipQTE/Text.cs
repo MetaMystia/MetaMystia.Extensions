@@ -11,6 +11,5 @@ internal enum Text
     Enabled,
     Disabled,
     InvalidArgument,
-    ConfigSaveFailed,
-    UnsupportedGameVersion
+    ConfigSaveFailed
 }

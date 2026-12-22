@@ -17,8 +17,6 @@ public sealed class Plugin : BasePlugin
     internal static Plugin Instance { get; private set; } = null!;
     private ConfigEntry<bool> _enabled = null!;
     internal bool Enabled => _enabled.Value;
-    private static bool? _gameVersionSupported;
-
     internal bool TrySetEnabled(bool value)
     {
         bool previous = _enabled.Value;
@@ -34,21 +32,6 @@ public sealed class Plugin : BasePlugin
             return false;
         }
         return true;
-    }
-
-    internal static bool EnsureGameVersionSupported()
-    {
-        if (_gameVersionSupported.HasValue)
-            return _gameVersionSupported.Value;
-
-        string? actual = Common.LoadingSceneManager.VersionData;
-        if (string.IsNullOrEmpty(actual))
-            return false;
-
-        _gameVersionSupported = actual == "RELEASE 4.4.0e";
-        if (!_gameVersionSupported.Value)
-            MetaMystia.UI.InGameConsole.LogError(Texts.Get(Text.UnsupportedGameVersion, actual, "RELEASE 4.4.0e"));
-        return _gameVersionSupported.Value;
     }
 
     public override void Load()

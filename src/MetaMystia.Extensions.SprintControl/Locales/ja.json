@@ -9,6 +9,5 @@
   "SetSuccess": "加速倍率を {0} に設定しました。",
   "ResetSuccess": "加速倍率を {0} に戻しました。",
   "InvalidMultiplier": "無効な加速倍率「{0}」です。{1}–{2} または reset を入力してください。",
-  "ConfigSaveFailed": "加速倍率を保存できませんでした。BepInEx/config ディレクトリの書き込み権限を確認してください。",
-  "UnsupportedGameVersion": "ゲームバージョン {0} はサポート対象外です。加速倍率は {1} でのみ使用できます。"
+  "ConfigSaveFailed": "加速倍率を保存できませんでした。BepInEx/config ディレクトリの書き込み権限を確認してください。"
 }

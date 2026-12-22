@@ -160,7 +160,6 @@ dotnet test MetaMystia.Extensions.sln --no-build
 当前自动化测试覆盖：
 
 - 加速倍率的解析与范围校验；
-- 游戏版本字符串校验；
 - 联机运动编码，包括小于 1 的倍率；
 - 多语言选择、回退和资源一致性。
 

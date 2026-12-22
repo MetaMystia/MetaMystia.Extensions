@@ -11,9 +11,6 @@ internal static class NetworkMotionPatch
     [HarmonyPrefix]
     private static void SendMotion_Prefix(ref Motion motion)
     {
-        if (!Plugin.Instance.EnsureGameVersionSupported())
-            return;
-
         MotionEncoding encoded = SprintMath.EncodeNetworkMotion(
             motion.Speed,
             motion.Sprinting,

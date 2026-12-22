@@ -18,12 +18,6 @@ internal static class DaySceneSprintInputPatch
         if (!__instance.initialized)
             return;
 
-        if (!Plugin.Instance.EnsureGameVersionSupported())
-        {
-            SprintRuntimeController.DeactivateCurrent();
-            return;
-        }
-
         CharacterControllerUnit? character = __instance.Character;
         if (character != null && UniversalGameManager.IsInputEnabled && __instance.internalAvailability)
             SprintRuntimeController.Activate(character);
@@ -33,12 +27,10 @@ internal static class DaySceneSprintInputPatch
 
     [HarmonyPatch(nameof(DayScenePlayerInputGenerator.OnSprintCanceled))]
     [HarmonyPostfix]
+    [IcfFolded("与 OnPanelWillOpenCallback 折叠；打开面板时同样需要停止加速")]
     private static void OnSprintCanceled_Postfix(DayScenePlayerInputGenerator __instance)
     {
         if (!__instance.initialized)
-            return;
-
-        if (!Plugin.Instance.EnsureGameVersionSupported())
             return;
 
         CharacterControllerUnit? character = __instance.Character;

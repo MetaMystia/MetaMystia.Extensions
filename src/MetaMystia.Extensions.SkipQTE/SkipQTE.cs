@@ -74,8 +74,7 @@ internal static class EventManagerPatch
     [HarmonyPostfix]
     private static void StartGuestSpawningAndTiming_Postfix(EventManager __instance)
     {
-        if (Plugin.EnsureGameVersionSupported())
-            __instance.StartCoroutine(QTEState.Maintain(__instance).WrapToIl2Cpp());
+        __instance.StartCoroutine(QTEState.Maintain(__instance).WrapToIl2Cpp());
     }
 }
 
@@ -88,7 +87,7 @@ internal static class WorkSceneSustainedPannelPatch
     [HarmonyPrefix]
     private static void OpenQTEPanelForCook_Prefix()
     {
-        _startingCookQte = Plugin.Instance.Enabled && Plugin.EnsureGameVersionSupported();
+        _startingCookQte = Plugin.Instance.Enabled;
     }
 
     [HarmonyPatch(nameof(WorkSceneSustainedPannel.OpenQTEPanelForCook))]

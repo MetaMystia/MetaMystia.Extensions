@@ -9,6 +9,5 @@
   "SetSuccess": "加速倍率已設為 {0}。",
   "ResetSuccess": "加速倍率已恢復為 {0}。",
   "InvalidMultiplier": "無效加速倍率「{0}」。請輸入 {1}–{2}，或 reset。",
-  "ConfigSaveFailed": "無法儲存加速倍率，請檢查 BepInEx/config 目錄的寫入權限。",
-  "UnsupportedGameVersion": "目前遊戲版本 {0} 不受支援；加速倍率僅適用於 {1}。"
+  "ConfigSaveFailed": "無法儲存加速倍率，請檢查 BepInEx/config 目錄的寫入權限。"
 }

@@ -6,7 +6,7 @@ Skip the cooking rhythm game during service and maintain the instant evaluation,
 
 ## Requirements
 
-- Game: `RELEASE 4.4.0e`
+- Game: a version compatible with the installed MetaMystia version
 - BepInEx: 6 IL2CPP
 - MetaMystia: `0.31.3` or newer
 
@@ -28,7 +28,6 @@ The setting is saved automatically and persists across restarts.
 
 - Cooking rhythm games are treated as successful immediately; the game and MetaMystia handle rewards and cooking as usual.
 - The three buffs remain active during service. If the game temporarily blocks new buffs, they resume when the restriction ends.
-- The module is disabled with a notice when the game version is unsupported.
 - Cooking rhythm games are still skipped while connecting to or connected to multiplayer, but continuous buffs are disabled until disconnecting. A notice appears in the console.
 
 [Back to the project](../../README.en.md)

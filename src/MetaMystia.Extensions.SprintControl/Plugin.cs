@@ -22,8 +22,6 @@ public sealed class Plugin : BasePlugin
         ? _sprintMultiplier.Value
         : SprintMath.DefaultMultiplier;
 
-    private bool? _gameVersionSupported;
-
     public override void Load()
     {
         Instance = this;
@@ -62,30 +60,6 @@ public sealed class Plugin : BasePlugin
         harmony.PatchAll(typeof(Plugin).Assembly);
         AddonTelemetry.ReportRun("SprintControl", MyPluginInfo.PLUGIN_VERSION);
         Log.LogInfo($"Sprint multiplier: {SprintMath.FormatMultiplier(SprintMultiplier)}");
-    }
-
-    internal bool EnsureGameVersionSupported()
-    {
-        if (_gameVersionSupported.HasValue)
-            return _gameVersionSupported.Value;
-
-        string? actualVersion = Common.LoadingSceneManager.VersionData;
-        if (string.IsNullOrEmpty(actualVersion))
-            return false;
-
-        bool supported = GameVersionGuard.IsSupported(actualVersion);
-        _gameVersionSupported = supported;
-        if (supported)
-            return true;
-
-        string message = SprintLocalization.Get(
-            SprintText.UnsupportedGameVersion,
-            actualVersion,
-            GameVersionGuard.SupportedVersion);
-        Log.LogError(message);
-        MetaMystia.UI.InGameConsole.LogError(message);
-
-        return false;
     }
 
     internal bool TrySetSprintMultiplier(float multiplier)
