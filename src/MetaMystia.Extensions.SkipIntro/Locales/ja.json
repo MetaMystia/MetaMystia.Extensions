@@ -1,0 +1,9 @@
+{
+  "ConfigDescription": "ゲーム起動時にスキップ可能な画面をスキップするかどうか。",
+  "CommandDescription": "起動画面のスキップを切り替えまたは設定",
+  "CommandArgument": "on または off。省略すると切り替え",
+  "Enabled": "SkipIntro を有効にしました。次回のゲーム起動時から起動画面をスキップします。",
+  "Disabled": "SkipIntro を無効にしました。次回のゲーム起動時から起動画面を表示します。",
+  "InvalidArgument": "/skipintro、/skipintro on、または /skipintro off を入力してください。",
+  "ConfigSaveFailed": "SkipIntro の設定を保存できませんでした。設定フォルダーの書き込み権限を確認してください。"
+}

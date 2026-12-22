@@ -1,0 +1,9 @@
+{
+  "ConfigDescription": "게임 시작 시 건너뛸 수 있는 화면을 건너뛸지 설정합니다.",
+  "CommandDescription": "시작 화면 건너뛰기 전환 또는 설정",
+  "CommandArgument": "on 또는 off; 생략하면 전환",
+  "Enabled": "SkipIntro를 켰습니다. 다음에 게임을 시작할 때 시작 화면을 건너뜁니다.",
+  "Disabled": "SkipIntro를 껐습니다. 다음에 게임을 시작할 때 시작 화면을 표시합니다.",
+  "InvalidArgument": "/skipintro, /skipintro on 또는 /skipintro off를 입력하세요.",
+  "ConfigSaveFailed": "SkipIntro 설정을 저장할 수 없습니다. 설정 폴더의 쓰기 권한을 확인하세요."
+}

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MetaMystia.Extensions.SkipIntro</AssemblyName>
+    <RootNamespace>MetaMystia.Extensions.SkipIntro</RootNamespace>
+    <Version>1.0.0</Version>
+    <OutputPath Condition="'$(DeployToGame)' != 'false' and '$(Configuration)' == 'Release'">$(BepInExPath)/plugins</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <RequiresMetaMystia>true</RequiresMetaMystia>
+    <ExtensionModule>true</ExtensionModule>
+    <ExtensionModuleId>SkipIntro</ExtensionModuleId>
+    <AddonKitProjectLink>true</AddonKitProjectLink>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.PluginInfoProps" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Unity.IL2CPP" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="System.CommandLine" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(BepInExPath)/interop/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Il2Cppmscorlib" HintPath="$(BepInExPath)/interop/Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="MetaMystia" HintPath="$(MetaMystiaAssemblyPath)" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(BepInExPath)/interop/UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(BepInExPath)/interop/UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Locales/*.json" />
+  </ItemGroup>
+</Project>

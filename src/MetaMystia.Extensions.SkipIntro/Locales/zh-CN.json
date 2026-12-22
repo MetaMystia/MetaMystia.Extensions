@@ -1,0 +1,9 @@
+{
+  "ConfigDescription": "是否跳过游戏启动时可跳过的画面。",
+  "CommandDescription": "切换或设置跳过启动画面",
+  "CommandArgument": "on 或 off；省略时切换",
+  "Enabled": "SkipIntro 已启用，下次启动游戏时跳过启动画面。",
+  "Disabled": "SkipIntro 已关闭，下次启动游戏时显示启动画面。",
+  "InvalidArgument": "请输入 /skipintro、/skipintro on 或 /skipintro off。",
+  "ConfigSaveFailed": "无法保存 SkipIntro 配置，请检查配置目录的写入权限。"
+}
