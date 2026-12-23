@@ -44,9 +44,6 @@ public sealed class Plugin : BasePlugin
             return;
         var harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
         CommandRegistrationBridge.Install(harmony, root => SkipQTECommand.Register(root, this));
-        OptionalArgumentCompletion.Register(harmony, "skipqte", value =>
-            value.Equals("on", StringComparison.OrdinalIgnoreCase) || value.Equals("off", StringComparison.OrdinalIgnoreCase),
-            value => Plugin.Texts.Get(value.Equals("on", StringComparison.OrdinalIgnoreCase) ? Text.Enabled : Text.Disabled));
         CommandRegistrationBridge.InstallProjectLink(harmony);
         MetaMystiaExtensionStatus.Register(harmony, "SkipQTE");
         harmony.PatchAll(typeof(Plugin).Assembly);

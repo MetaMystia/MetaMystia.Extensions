@@ -18,10 +18,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/Console/OptionalSubmitPatch.cs" Link="OptionalSubmitPatch.cs" />
-    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/Console/CompletionInsertionPatch.cs" Link="CompletionInsertionPatch.cs" />
-    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/Console/ConsoleCompletion.cs" Link="ConsoleCompletion.cs" />
-    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/Console/ConsolePager.cs" Link="ConsolePager.cs" />
     <Compile Include="../../src/MetaMystia.Extensions.Give/GivePager.cs" Link="GivePager.cs" />
     <Compile Include="../../src/MetaMystia.Extensions.Give/GiveCompletion.cs" Link="GiveCompletion.cs" />
     <Compile Include="../../src/MetaMystia.Extensions.Give/GiveArguments.cs" Link="GiveArguments.cs" />

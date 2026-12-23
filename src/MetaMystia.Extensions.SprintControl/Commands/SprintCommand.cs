@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 using System.CommandLine;
+using System.CommandLine.Completions;
 using System.CommandLine.Invocation;
 
 using MetaMystia.ConsoleSystem;
@@ -21,7 +22,11 @@ internal static class SprintCommand
                 SprintText.ArgumentHint,
                 SprintMath.FormatMultiplier(SprintMath.MinMultiplier),
                 SprintMath.FormatMultiplier(SprintMath.MaxMultiplier))
-        }.AddCompletions("reset", "1", "1.5", "2", "2.5", "3");
+        }.AddCompletions((CompletionContext _) =>
+            new[] { "reset", "1", "1.5", "2", "2.5", "3" }.Select(value =>
+                new CompletionItem(value, detail: value == "reset"
+                    ? SprintLocalization.Get(SprintText.CompletionReset, SprintMath.FormatMultiplier(SprintMath.DefaultMultiplier))
+                    : SprintLocalization.Get(SprintText.CompletionMultiplier, value))));
         var sprintCommand = new Command("sprint", SprintLocalization.Get(SprintText.CommandDescription))
         {
             multiplierArgument

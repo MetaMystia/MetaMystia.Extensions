@@ -6,6 +6,8 @@
   "UsageArguments": "[倍率|reset]",
   "UsageHeader": "加速倍率",
   "UsageLine": "現在 {0}、設定範囲 {1}–{2}。",
+  "CompletionReset": "倍率を元の {0} に戻す",
+  "CompletionMultiplier": "倍率を {0} に設定する",
   "SetSuccess": "加速倍率を {0} に設定しました。",
   "ResetSuccess": "加速倍率を {0} に戻しました。",
   "InvalidMultiplier": "無効な加速倍率「{0}」です。{1}–{2} または reset を入力してください。",

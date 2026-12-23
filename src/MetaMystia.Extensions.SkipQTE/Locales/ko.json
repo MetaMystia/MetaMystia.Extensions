@@ -3,6 +3,8 @@
   "ConfigDescription": "요리 리듬 게임 건너뛰기와 관련 버프의 사용 여부입니다.",
   "CommandDescription": "요리 리듬 게임 건너뛰기를 전환하거나 설정합니다",
   "CommandArgument": "on 또는 off; 생략하면 전환",
+  "CompletionOn": "요리 리듬 게임 건너뛰기와 버프 켜기",
+  "CompletionOff": "요리 리듬 게임 건너뛰기와 버프 끄기",
   "Enabled": "SkipQTE를 켰습니다.",
   "Disabled": "SkipQTE를 껐습니다.",
   "InvalidArgument": "/skipqte, /skipqte on 또는 /skipqte off를 입력하세요.",

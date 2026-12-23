@@ -6,6 +6,8 @@
   "UsageArguments": "[倍率|reset]",
   "UsageHeader": "加速倍率",
   "UsageLine": "当前 {0}；允许范围 {1}–{2}。",
+  "CompletionReset": "恢复原版倍率 {0}",
+  "CompletionMultiplier": "将倍率设为 {0}",
   "SetSuccess": "加速倍率已设为 {0}。",
   "ResetSuccess": "加速倍率已恢复为 {0}。",
   "InvalidMultiplier": "无效加速倍率“{0}”。请输入 {1}–{2}，或 reset。",

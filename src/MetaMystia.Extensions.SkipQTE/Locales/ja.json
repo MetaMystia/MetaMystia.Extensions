@@ -3,6 +3,8 @@
   "ConfigDescription": "料理音ゲーのスキップと関連バフを有効にするかどうか。",
   "CommandDescription": "料理音ゲーのスキップを切り替えまたは設定",
   "CommandArgument": "on または off。省略すると切り替わります",
+  "CompletionOn": "料理音ゲーのスキップとバフを有効にする",
+  "CompletionOff": "料理音ゲーのスキップとバフを無効にする",
   "Enabled": "SkipQTE を有効にしました。",
   "Disabled": "SkipQTE を無効にしました。",
   "InvalidArgument": "/skipqte、/skipqte on、または /skipqte off を入力してください。",

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 using MetaMystia.ConsoleSystem;
-using MetaMystia.Extensions.AddonKit;
 using MetaMystia.UI;
 
 namespace MetaMystia.Extensions.Give;
@@ -21,7 +20,7 @@ internal static class GivePager
             lines.Add(ConsoleFormat.Dim(Plugin.Texts.Get(TextId.ListHint)));
             destination(string.Join("\n", lines));
         }
-        ConsolePager.Open(pages, page => Show(page, InGameConsole.LogToConsole),
+        InGameConsole.OpenPager(pages, page => Show(page, InGameConsole.LogToConsole),
             () => InGameConsole.LogToConsole(ConsoleFormat.Dim(Plugin.Texts.Get(TextId.PageBoundary))));
         Show(0, output);
     }

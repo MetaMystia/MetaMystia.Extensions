@@ -8,11 +8,11 @@ Skip the cooking rhythm game during service and maintain the instant evaluation,
 
 - Game: a version compatible with the installed MetaMystia version
 - BepInEx: 6 IL2CPP
-- MetaMystia: `0.32.0` or newer
+- MetaMystia: `0.32.1` or newer
 
 ## Installation
 
-Place `MetaMystia.Extensions.SkipQTE-v2.0.0.dll` in `BepInEx/plugins/`.
+Place `MetaMystia.Extensions.SkipQTE-v3.0.0.dll` in `BepInEx/plugins/`.
 
 ## Commands
 

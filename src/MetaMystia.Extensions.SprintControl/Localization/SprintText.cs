@@ -10,6 +10,8 @@ internal enum SprintText
     UsageArguments,
     UsageHeader,
     UsageLine,
+    CompletionReset,
+    CompletionMultiplier,
     SetSuccess,
     ResetSuccess,
     InvalidMultiplier,

@@ -2,12 +2,11 @@
   <PropertyGroup>
     <AssemblyName>MetaMystia.Extensions.Give</AssemblyName>
     <RootNamespace>MetaMystia.Extensions.Give</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>2.0.0</Version>
     <OutputPath Condition="'$(DeployToGame)' != 'false' and '$(Configuration)' == 'Release'">$(BepInExPath)/plugins</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <RequiresMetaMystia>true</RequiresMetaMystia>
-    <AddonKitConsole>true</AddonKitConsole>
     <ExtensionModule>true</ExtensionModule>
     <ExtensionModuleId>Give</ExtensionModuleId>
     <AddonKitProjectLink>true</AddonKitProjectLink>

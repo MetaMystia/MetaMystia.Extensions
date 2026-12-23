@@ -14,10 +14,10 @@ MetaMystia.Extensions adds optional features as independent BepInEx plugins. Ins
 
 | Module | Feature | Minimum MetaMystia | Documentation |
 | --- | --- | --- | --- |
-| Give | Adjust ingredient, beverage, and food quantities | 0.32.0 | [Module guide](src/MetaMystia.Extensions.Give/README.en.md) |
-| SkipIntro | Skip skippable startup screens | 0.32.0 | [Module guide](src/MetaMystia.Extensions.SkipIntro/README.en.md) |
-| SkipQTE | Skip the cooking rhythm game and maintain its buffs | 0.32.0 | [Module guide](src/MetaMystia.Extensions.SkipQTE/README.en.md) |
-| SprintControl | Adjust the daytime speed-up multiplier while moving | 0.32.0 | [Module guide](src/MetaMystia.Extensions.SprintControl/README.en.md) |
+| Give | Adjust ingredient, beverage, and food quantities | 0.32.1 | [Module guide](src/MetaMystia.Extensions.Give/README.en.md) |
+| SkipIntro | Skip skippable startup screens | 0.32.1 | [Module guide](src/MetaMystia.Extensions.SkipIntro/README.en.md) |
+| SkipQTE | Skip the cooking rhythm game and maintain its buffs | 0.32.1 | [Module guide](src/MetaMystia.Extensions.SkipQTE/README.en.md) |
+| SprintControl | Adjust the daytime speed-up multiplier while moving | 0.32.1 | [Module guide](src/MetaMystia.Extensions.SprintControl/README.en.md) |
 
 Every player-facing module is an independent plugin and runs on its own.
 
@@ -44,12 +44,12 @@ Each module ships as one versioned DLL and works when placed directly in `BepInE
 
 | Module | Minimum MetaMystia |
 | --- | --- |
-| Give | 0.32.0 |
-| SkipIntro | 0.32.0 |
-| SkipQTE | 0.32.0 |
-| SprintControl | 0.32.0 |
+| Give | 0.32.1 |
+| SkipIntro | 0.32.1 |
+| SkipQTE | 0.32.1 |
+| SprintControl | 0.32.1 |
 
-The current source builds against MetaMystia `0.32.0`. Modules will be updated alongside relevant MetaMystia interface changes.
+The current source builds against MetaMystia `0.32.1`. Modules will be updated alongside relevant MetaMystia interface changes.
 
 ## Development
 

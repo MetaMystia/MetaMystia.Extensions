@@ -29,17 +29,6 @@
   <ItemGroup Condition="'$(AddonKitProjectLink)' == 'true'">
     <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/ProjectLink/ProjectLinkCommand.cs" Link="AddonKit/ProjectLinkCommand.cs" />
   </ItemGroup>
-  <ItemGroup Condition="'$(AddonKitConsole)' == 'true' or '$(AddonKitCommands)' == 'true'">
-    <Reference Include="Unity.TextMeshPro" HintPath="$(BepInExPath)/interop/Unity.TextMeshPro.dll" Private="false" />
-    <Reference Include="UnityEngine.InputLegacyModule" HintPath="$(BepInExPath)/interop/UnityEngine.InputLegacyModule.dll" Private="false" />
-    <Reference Include="UnityEngine.UI" HintPath="$(BepInExPath)/interop/UnityEngine.UI.dll" Private="false" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(AddonKitConsole)' == 'true' or '$(AddonKitCommands)' == 'true'">
-    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Console/ConsoleNavigationPatch.cs" Link="AddonKit/Console/ConsoleNavigationPatch.cs" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(AddonKitConsole)' == 'true'">
-    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Console/*.cs" Exclude="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Console/ConsoleNavigationPatch.cs" Link="AddonKit/Console/%(Filename)%(Extension)" />
-  </ItemGroup>
 
   <Target Name="ValidateMetaMystiaReferences"
           BeforeTargets="BeforeBuild"

@@ -3,6 +3,8 @@
   "ConfigDescription": "Whether to skip cooking rhythm games and maintain their buffs.",
   "CommandDescription": "Toggle or set cooking rhythm game skipping",
   "CommandArgument": "on or off; omit to toggle",
+  "CompletionOn": "Enable rhythm game skipping and buffs",
+  "CompletionOff": "Disable rhythm game skipping and buffs",
   "Enabled": "SkipQTE enabled.",
   "Disabled": "SkipQTE disabled.",
   "InvalidArgument": "Use /skipqte, /skipqte on, or /skipqte off.",

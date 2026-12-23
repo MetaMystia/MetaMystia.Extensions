@@ -2,7 +2,7 @@
   <PropertyGroup>
     <AssemblyName>MetaMystia.Extensions.SkipIntro</AssemblyName>
     <RootNamespace>MetaMystia.Extensions.SkipIntro</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>2.0.0</Version>
     <OutputPath Condition="'$(DeployToGame)' != 'false' and '$(Configuration)' == 'Release'">$(BepInExPath)/plugins</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
@@ -20,6 +20,8 @@
     <Reference Include="Assembly-CSharp" HintPath="$(BepInExPath)/interop/Assembly-CSharp.dll" Private="false" />
     <Reference Include="Il2Cppmscorlib" HintPath="$(BepInExPath)/interop/Il2Cppmscorlib.dll" Private="false" />
     <Reference Include="MetaMystia" HintPath="$(MetaMystiaAssemblyPath)" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(BepInExPath)/interop/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(BepInExPath)/interop/Unity.TextMeshPro.dll" Private="false" />
     <Reference Include="UnityEngine.UIModule" HintPath="$(BepInExPath)/interop/UnityEngine.UIModule.dll" Private="false" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(BepInExPath)/interop/UnityEngine.CoreModule.dll" Private="false" />
   </ItemGroup>

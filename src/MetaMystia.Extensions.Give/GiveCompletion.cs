@@ -4,7 +4,6 @@ using System.Text;
 using HarmonyLib;
 
 using MetaMystia.ConsoleSystem;
-using MetaMystia.Extensions.AddonKit;
 
 namespace MetaMystia.Extensions.Give;
 
@@ -14,7 +13,6 @@ internal static class GiveCompletion
     [HarmonyPostfix]
     internal static void Complete_Postfix(string text, ref CompletionResult? __result)
     {
-        ConsoleCompletion.Reset();
         if (!text.StartsWith("/give ", StringComparison.OrdinalIgnoreCase)) return;
         var words = new List<string>();
         var value = new StringBuilder();
@@ -38,6 +36,7 @@ internal static class GiveCompletion
         var args = words.Skip(2).ToArray();
         var candidates = new List<Suggestion>();
         string? usage = __result?.Usage;
+        bool submitWhenUnengaged = false;
         if (action == "list")
         {
             if (args.Length > 0 || GiveItems.Categories.Contains(partial, StringComparer.OrdinalIgnoreCase))
@@ -63,23 +62,26 @@ internal static class GiveCompletion
                     bool numeric = int.TryParse(partial, out int itemId);
                     if (hasCategory && numeric && items.Any(item => item.Id == itemId))
                     {
-                        ConsoleCompletion.OptionalSubmit = action == "add";
-                        __result = new CompletionResult(text.Length, Quantities(action, " "), usage);
+                        __result = new CompletionResult(text.Length, Quantities(action, " "), usage)
+                        {
+                            SubmitWhenUnengaged = action == "add"
+                        };
                         return;
                     }
                     foreach (var item in items)
                     {
                         if (numeric ? !item.Id.ToString().StartsWith(partial, StringComparison.OrdinalIgnoreCase)
                             : !item.Name.Contains(partial, StringComparison.OrdinalIgnoreCase)) continue;
-                        var candidate = new Suggestion(item.Name, $"{item.Category} {item.Id}", action == "set");
-                        candidates.Add(candidate);
-                        ConsoleCompletion.Replacements[candidate] = category == null ? $"{item.Category} {item.Id}" : item.Id.ToString();
+                        candidates.Add(new Suggestion(item.Name, $"{item.Category} {item.Id}", action == "set")
+                        {
+                            InsertText = category == null ? $"{item.Category} {item.Id}" : item.Id.ToString()
+                        });
                     }
                 }
             }
             else if (args.Length == objectIndex + 1)
             {
-                ConsoleCompletion.OptionalSubmit = action == "add" && partial.Length == 0;
+                submitWhenUnengaged = action == "add" && partial.Length == 0;
                 candidates.AddRange(Quantities(action, ""));
                 if (int.TryParse(partial, out _))
                 {
@@ -101,7 +103,7 @@ internal static class GiveCompletion
             filtered.Clear();
             if (action == "add") { __result = null; return; }
         }
-        __result = new CompletionResult(start, filtered, usage);
+        __result = new CompletionResult(start, filtered, usage) { SubmitWhenUnengaged = submitWhenUnengaged };
     }
 
     private static List<Suggestion> Quantities(string action, string prefix)

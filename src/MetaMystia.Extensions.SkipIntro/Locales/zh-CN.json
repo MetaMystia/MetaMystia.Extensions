@@ -2,6 +2,8 @@
   "ConfigDescription": "是否跳过游戏启动时可跳过的画面。",
   "CommandDescription": "切换或设置跳过启动画面",
   "CommandArgument": "on 或 off；省略时切换",
+  "CompletionOn": "启用启动画面跳过",
+  "CompletionOff": "关闭启动画面跳过",
   "Enabled": "SkipIntro 已启用，下次启动游戏时跳过启动画面。",
   "Disabled": "SkipIntro 已关闭，下次启动游戏时显示启动画面。",
   "InvalidArgument": "请输入 /skipintro、/skipintro on 或 /skipintro off。",

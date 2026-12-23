@@ -50,11 +50,6 @@ public sealed class Plugin : BasePlugin
         CommandRegistrationBridge.Install(
             harmony,
             root => SprintCommand.Register(root, this));
-        OptionalArgumentCompletion.Register(harmony, "sprint", value =>
-            value.Equals("reset", StringComparison.OrdinalIgnoreCase) || SprintMath.TryParseMultiplier(value, out _),
-            value => value.Equals("reset", StringComparison.OrdinalIgnoreCase)
-                ? SprintLocalization.Get(SprintText.ResetSuccess, SprintMath.FormatMultiplier(SprintMath.DefaultMultiplier))
-                : SprintLocalization.Get(SprintText.SetSuccess, value));
         CommandRegistrationBridge.InstallProjectLink(harmony);
         MetaMystiaExtensionStatus.Register(harmony, "SprintControl");
         harmony.PatchAll(typeof(Plugin).Assembly);

@@ -6,6 +6,8 @@
   "UsageArguments": "[배율|reset]",
   "UsageHeader": "가속 배율",
   "UsageLine": "현재 {0}, 허용 범위 {1}–{2}.",
+  "CompletionReset": "기본 배율인 {0}배로 복원",
+  "CompletionMultiplier": "배율을 {0}배로 설정",
   "SetSuccess": "가속 배율을 {0}(으)로 설정했습니다.",
   "ResetSuccess": "가속 배율을 {0}(으)로 복원했습니다.",
   "InvalidMultiplier": "잘못된 가속 배율 \"{0}\"입니다. {1}–{2} 또는 reset을 입력하세요.",

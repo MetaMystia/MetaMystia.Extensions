@@ -40,7 +40,7 @@ AddonKit 不是 BepInEx 插件。模块通过构建标志选择所需源码和�
 
 ## 最低版本
 
-`MetaMystiaIntegration.MinimumMetaMystiaVersion` 表示 AddonKit 基础能力的最低要求：MetaMystia `0.32.0`。
+`MetaMystiaIntegration.MinimumMetaMystiaVersion` 表示 AddonKit 基础能力的最低要求：MetaMystia `0.32.1`。
 
 
 ## 新增模块

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 using MetaMystia.ConsoleSystem;
-using MetaMystia.Extensions.AddonKit;
 using Xunit;
 
 namespace MetaMystia.Extensions.Give.Tests;
@@ -46,7 +45,7 @@ public sealed class GiveCompletionTests
         var result = Complete("/give add ingredient 10");
         Assert.NotNull(result);
         Assert.Equal(new[] { "Pork", "Egg" }, result.Items.Select(item => item.Label));
-        Assert.Equal(new[] { "101", "102" }, result.Items.Select(item => ConsoleCompletion.Replacements[item]));
+        Assert.Equal(new[] { "101", "102" }, result.Items.Select(item => item.InsertText));
         Assert.All(result.Items, item => Assert.False(item.AppendSpace));
     }
 
@@ -58,7 +57,7 @@ public sealed class GiveCompletionTests
         Assert.Equal(3, result.Items.Count);
         Assert.All(result.Items, item => Assert.Equal("Pork", item.Label));
         Assert.Equal(new[] { "ingredient 101", "food 900", "food 901" }, result.Items.Select(item => item.Detail));
-        Assert.Equal(new[] { "ingredient 101", "food 900", "food 901" }, result.Items.Select(item => ConsoleCompletion.Replacements[item]));
+        Assert.Equal(new[] { "ingredient 101", "food 900", "food 901" }, result.Items.Select(item => item.InsertText));
     }
 
     [Theory]
@@ -69,33 +68,7 @@ public sealed class GiveCompletionTests
         var result = Complete($"/give {action} Pork");
         Assert.NotNull(result);
         Assert.Equal(new[] { "ingredient 101", "food 900", "food 901" },
-            result.Items.Select(item => ConsoleCompletion.Replacements[item]));
-    }
-
-    [Fact]
-    public void AcceptInsertsTheIdAndRefreshesCompletion()
-    {
-        var result = Complete("/give set ingredient Por");
-        Assert.NotNull(result);
-        var engine = new CompletionEngine { Items = result.Items };
-        CompletionInsertionPatch.Accept_Prefix(engine, 0, out var state);
-        ConsoleCompletion.Replacements.Clear();
-        string text = "/give set ingredient Pork ";
-        CompletionInsertionPatch.Accept_Postfix(engine, ref text, state);
-        Assert.Equal("/give set ingredient 101 ", text);
-        Assert.Equal(text, engine.Refreshed);
-    }
-
-    [Fact]
-    public void TabCyclesUsingIdsWhileDisplayingNames()
-    {
-        var result = Complete("/give add ingredient ");
-        Assert.NotNull(result);
-        var engine = new CompletionEngine { Items = result.Items, Selected = 2 };
-        CompletionInsertionPatch.Cycle_Prefix(engine, out var state);
-        string? text = "/give add ingredient Egg";
-        CompletionInsertionPatch.Cycle_Postfix(engine, ref text, state);
-        Assert.Equal("/give add ingredient 102", text);
+            result.Items.Select(item => item.InsertText));
     }
 
     [Theory]
@@ -107,12 +80,7 @@ public sealed class GiveCompletionTests
         Assert.NotNull(result);
         Assert.Equal(firstCandidate, result.Items[0].Label);
         Assert.NotNull(result.Usage);
-        var engine = new CompletionEngine();
-        OptionalSubmitPatch.OnSubmit_Prefix(engine);
-        Assert.True(engine.Dismissed);
-        engine = new CompletionEngine { IsEngaged = true };
-        OptionalSubmitPatch.OnSubmit_Prefix(engine);
-        Assert.False(engine.Dismissed);
+        Assert.True(result.SubmitWhenUnengaged);
     }
 
     [Fact]
@@ -121,9 +89,7 @@ public sealed class GiveCompletionTests
         var result = Complete("/give set ingredient 0");
         Assert.NotNull(result);
         Assert.Equal(new[] { " 0", " 1", " 10", " 100" }, result.Items.Select(item => item.Label));
-        var engine = new CompletionEngine();
-        OptionalSubmitPatch.OnSubmit_Prefix(engine);
-        Assert.False(engine.Dismissed);
+        Assert.False(result.SubmitWhenUnengaged);
     }
 
     [Fact]

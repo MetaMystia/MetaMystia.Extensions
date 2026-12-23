@@ -3,6 +3,8 @@
   "ConfigDescription": "是否啟用跳過烹飪音遊及相關增益。",
   "CommandDescription": "切換或設定跳過烹飪音遊",
   "CommandArgument": "on 或 off；省略時切換",
+  "CompletionOn": "啟用音遊跳過及增益",
+  "CompletionOff": "關閉音遊跳過及增益",
   "Enabled": "SkipQTE 已啟用。",
   "Disabled": "SkipQTE 已關閉。",
   "InvalidArgument": "請輸入 /skipqte、/skipqte on 或 /skipqte off。",

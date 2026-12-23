@@ -11,9 +11,8 @@ public sealed class FeatureSelectionTests
     [Theory]
     [InlineData("", "")]
     [InlineData("_AddonKitCore", "Dependency,GameLanguage,Localization,Shared,Status,Telemetry")]
-    [InlineData("AddonKitCommands", "Commands,Console,Shared")]
-    [InlineData("AddonKitProjectLink", "Commands,Console,GameLanguage,Localization,ProjectLink,Shared")]
-    [InlineData("AddonKitConsole", "Console")]
+    [InlineData("AddonKitCommands", "Commands,Shared")]
+    [InlineData("AddonKitProjectLink", "Commands,GameLanguage,Localization,ProjectLink,Shared")]
     public void OnlySelectedFeaturesAndDependenciesAreCompiled(string flag, string expected)
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);

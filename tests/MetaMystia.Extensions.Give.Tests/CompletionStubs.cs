@@ -17,21 +17,15 @@ namespace HarmonyLib
 
 namespace MetaMystia.ConsoleSystem
 {
-    internal readonly record struct Suggestion(string Label, string? Detail, bool AppendSpace = true);
-    internal sealed record CompletionResult(int Start, List<Suggestion> Items, string? Usage);
-    internal static class CommandRegistry { public static void Complete() { } }
-    internal sealed class CompletionEngine
+    internal readonly record struct Suggestion(string Label, string? Detail, bool AppendSpace = true)
     {
-        internal IReadOnlyList<Suggestion> Items { get; set; } = [];
-        internal int Selected { get; set; }
-        internal string? Refreshed;
-        internal bool IsEngaged { get; set; }
-        internal bool Dismissed { get; private set; }
-        public void Dismiss() => Dismissed = true;
-        public string Accept(int index) => "";
-        public string? Cycle(bool reverse) => null;
-        public void Refresh(string text) => Refreshed = text;
+        public string? InsertText { get; init; }
     }
+    internal sealed record CompletionResult(int Start, List<Suggestion> Items, string? Usage)
+    {
+        public bool SubmitWhenUnengaged { get; init; }
+    }
+    internal static class CommandRegistry { public static void Complete() { } }
     internal static class ConsoleFormat
     {
         public static string Header(string text) => text;
@@ -60,27 +54,16 @@ namespace MetaMystia.Extensions.Give
     }
 }
 
-namespace TMPro
-{
-    internal sealed class TMP_InputField { public string text = ""; }
-}
-
-namespace UnityEngine
-{
-    internal enum KeyCode { LeftArrow, RightArrow }
-    internal static class Input
-    {
-        internal static KeyCode? Pressed;
-        internal static string compositionString = "";
-        internal static bool GetKeyDown(KeyCode key) => Pressed == key;
-    }
-}
-
 namespace MetaMystia.UI
 {
     internal static class InGameConsole
     {
         internal static readonly List<string> Messages = [];
+        internal static Action<int>? ShowPage;
+        internal static Action? ShowBoundary;
+        internal static int Pages;
+        internal static void OpenPager(int pages, Action<int> showPage, Action showBoundary)
+            => (Pages, ShowPage, ShowBoundary) = (pages, showPage, showBoundary);
         internal static void LogToConsole(string message) => Messages.Add(message);
     }
 }

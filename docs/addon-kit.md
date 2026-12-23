@@ -6,20 +6,18 @@ AddonKit 是扩展模块的共享源码库，不单独分发。模块通过项�
 
 | 标志 | 功能 |
 | --- | --- |
-| `AddonKitCommands` | 注册 MetaMystia 控制台命令，提供补全与方向键导航 |
+| `AddonKitCommands` | 注册 MetaMystia 控制台命令 |
 | `AddonKitProjectLink` | 注册项目链接命令 |
-| `AddonKitConsole` | 控制台候选插入、按键重复和列表翻页 |
 
 例如：
 
 ```xml
 <PropertyGroup>
   <AddonKitCommands>true</AddonKitCommands>
-  <AddonKitConsole>true</AddonKitConsole>
 </PropertyGroup>
 ```
 
-功能模块默认编入 MetaMystia 依赖检查、缺少依赖提示、游戏语言、本地化、状态计数和启动统计，这些是所有模块的基础能力。项目链接自动启用命令注册。命令注册、状态和缺少依赖提示使用进程内共享状态，按当前方式构建的多个模块各自编入源码时不会重复建立同类状态。基础能力要求 MetaMystia `0.32.0` 或更高版本。
+功能模块默认编入 MetaMystia 依赖检查、缺少依赖提示、游戏语言、本地化、状态计数和启动统计，这些是所有模块的基础能力。项目链接自动启用命令注册。命令注册、状态和缺少依赖提示使用进程内共享状态，按当前方式构建的多个模块各自编入源码时不会重复建立同类状态。基础能力要求 MetaMystia `0.32.1` 或更高版本。
 
 ## 依赖检查
 
@@ -33,7 +31,7 @@ if (!MetaMystiaIntegration.EnsureAvailable(
 }
 ```
 
-不传版本时使用 AddonKit 的最低要求 `0.32.0`。
+不传版本时使用 AddonKit 的最低要求 `0.32.1`。
 
 检查失败时：
 
@@ -53,8 +51,6 @@ CommandRegistrationBridge.Install(
 桥接层向 MetaMystia 的 `GeneralCommands.Register` 安装一次 postfix。后续模块注册的回调共享同一个命令树。
 
 命令注册函数必须自行保证幂等，避免命令树被重建时出现重复命令。
-
-具有可省略参数的命令可以注册 `OptionalArgumentCompletion`，让命令名和参数补全、回车默认行为及终止候选的空格保持一致。
 
 ## 项目链接
 
@@ -112,7 +108,7 @@ LocalizationLoader.LoadEmbedded(
 
 ## 版本要求
 
-AddonKit 当前最低要求 MetaMystia `0.32.0`。它依赖：
+AddonKit 当前最低要求 MetaMystia `0.32.1`。它依赖：
 
 - `MetaMystia.ConsoleSystem.Commands.GeneralCommands`
 - System.CommandLine `2.0.0-beta4.22272.1`

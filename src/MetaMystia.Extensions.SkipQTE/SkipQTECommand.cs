@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 using System.CommandLine;
+using System.CommandLine.Completions;
 using System.CommandLine.Invocation;
 
 using MetaMystia.ConsoleSystem;
@@ -18,7 +19,11 @@ internal static class SkipQTECommand
         {
             Arity = ArgumentArity.ZeroOrOne,
             Description = Plugin.Texts.Get(Text.CommandArgument)
-        }.AddCompletions("on", "off");
+        }.AddCompletions((CompletionContext _) =>
+        [
+            new CompletionItem("on", detail: Plugin.Texts.Get(Text.CompletionOn)),
+            new CompletionItem("off", detail: Plugin.Texts.Get(Text.CompletionOff))
+        ]);
         var command = new Command("skipqte", Plugin.Texts.Get(Text.CommandDescription)) { argument };
         command.SetHandler(context => Handle(context, argument, plugin));
         root.AddCommand(command);

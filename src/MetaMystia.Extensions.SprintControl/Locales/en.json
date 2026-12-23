@@ -6,6 +6,8 @@
   "UsageArguments": "[multiplier|reset]",
   "UsageHeader": "Speed-up Multiplier",
   "UsageLine": "Current: {0}; allowed range: {1}–{2}.",
+  "CompletionReset": "Restore the original multiplier of {0}",
+  "CompletionMultiplier": "Set the multiplier to {0}",
   "SetSuccess": "Speed-up multiplier set to {0}.",
   "ResetSuccess": "Speed-up multiplier restored to {0}.",
   "InvalidMultiplier": "Invalid speed-up multiplier \"{0}\". Enter {1}–{2}, or reset.",

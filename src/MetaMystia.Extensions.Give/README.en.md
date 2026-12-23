@@ -8,11 +8,11 @@ Adjust ingredient, beverage, and food quantities in the MetaMystia console.
 
 - Game: a version compatible with the installed MetaMystia version
 - BepInEx: 6 IL2CPP
-- MetaMystia: `0.32.0` or newer
+- MetaMystia: `0.32.1` or newer
 
 ## Installation
 
-Place `MetaMystia.Extensions.Give-v1.0.0.dll` in `BepInEx/plugins/`.
+Place `MetaMystia.Extensions.Give-v2.0.0.dll` in `BepInEx/plugins/`.
 
 ## Commands
 

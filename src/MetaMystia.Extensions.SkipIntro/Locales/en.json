@@ -2,6 +2,8 @@
   "ConfigDescription": "Whether to skip skippable startup screens.",
   "CommandDescription": "Toggle or set startup screen skipping",
   "CommandArgument": "on or off; omit to toggle",
+  "CompletionOn": "Enable startup screen skipping",
+  "CompletionOff": "Disable startup screen skipping",
   "Enabled": "SkipIntro enabled. Startup screens will be skipped the next time the game starts.",
   "Disabled": "SkipIntro disabled. Startup screens will be shown the next time the game starts.",
   "InvalidArgument": "Enter /skipintro, /skipintro on, or /skipintro off.",

@@ -8,6 +8,8 @@ internal enum Text
     ConfigDescription,
     CommandDescription,
     CommandArgument,
+    CompletionOn,
+    CompletionOff,
     Enabled,
     Disabled,
     InvalidArgument,

@@ -7,11 +7,11 @@ Automatically skip startup images and videos that can be skipped with a key pres
 ## Requirements
 
 - BepInEx: 6 IL2CPP
-- MetaMystia: `0.32.0` or newer
+- MetaMystia: `0.32.1` or newer
 
 ## Installation
 
-Place `MetaMystia.Extensions.SkipIntro-v1.0.0.dll` in `BepInEx/plugins/`.
+Place `MetaMystia.Extensions.SkipIntro-v2.0.0.dll` in `BepInEx/plugins/`.
 
 ## Commands
 
