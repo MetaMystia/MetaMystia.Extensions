@@ -22,23 +22,8 @@ public sealed class Plugin : BasePlugin
 
     internal bool Enabled => _enabled.Value;
 
-    internal bool TrySetEnabled(bool value)
-    {
-        bool previous = _enabled.Value;
-        _enabled.Value = value;
-        try
-        {
-            Config.Save();
-        }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
-        {
-            _enabled.Value = previous;
-            Log.LogError($"Failed to save SkipIntro configuration: {exception.Message}");
-            return false;
-        }
-
-        return true;
-    }
+    internal bool TrySetEnabled(bool value) =>
+        ConfigPersistence.TrySet(Config, _enabled, value, Log, "SkipIntro");
 
     public override void Load()
     {

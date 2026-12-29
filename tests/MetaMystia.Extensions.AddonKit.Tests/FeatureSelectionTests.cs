@@ -12,6 +12,7 @@ public sealed class FeatureSelectionTests
     [InlineData("", "")]
     [InlineData("_AddonKitCore", "Dependency,GameLanguage,Localization,Shared,Status,Telemetry")]
     [InlineData("AddonKitCommands", "Commands,Shared")]
+    [InlineData("AddonKitToggle", "Toggle")]
     [InlineData("AddonKitProjectLink", "Commands,GameLanguage,Localization,ProjectLink,Shared")]
     public void OnlySelectedFeaturesAndDependenciesAreCompiled(string flag, string expected)
     {

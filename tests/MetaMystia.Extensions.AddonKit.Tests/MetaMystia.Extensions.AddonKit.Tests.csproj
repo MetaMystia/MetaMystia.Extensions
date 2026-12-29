@@ -18,6 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/Toggle/*.cs" Link="%(Filename)%(Extension)" />
     <Compile Include="../../src/MetaMystia.Extensions.SprintControl/Runtime/SprintMath.cs" Link="SprintMath.cs" />
     <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/Shared/AddonSharedState.cs" Link="AddonSharedState.cs" />
     <Compile Include="../../src/MetaMystia.Extensions.AddonKit/Features/Telemetry/AddonTelemetry.cs"

@@ -11,6 +11,8 @@ namespace BepInEx.Logging
 {
     public sealed class ManualLogSource
     {
+        public string? Error { get; private set; }
+        public void LogError(object message) => Error = message.ToString();
         internal readonly List<string> Info = [];
         internal readonly List<string> Warnings = [];
         public void LogInfo(object message) => Info.Add(message.ToString()!);

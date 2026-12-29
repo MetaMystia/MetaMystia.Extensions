@@ -26,6 +26,9 @@
   <ItemGroup Condition="'$(AddonKitCommands)' == 'true'">
     <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Commands/*.cs" Link="AddonKit/%(Filename)%(Extension)" />
   </ItemGroup>
+  <ItemGroup Condition="'$(AddonKitToggle)' == 'true'">
+    <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/Toggle/*.cs" Link="AddonKit/%(Filename)%(Extension)" />
+  </ItemGroup>
   <ItemGroup Condition="'$(AddonKitProjectLink)' == 'true'">
     <Compile Include="$(RepoRoot)src/MetaMystia.Extensions.AddonKit/Features/ProjectLink/ProjectLinkCommand.cs" Link="AddonKit/ProjectLinkCommand.cs" />
   </ItemGroup>

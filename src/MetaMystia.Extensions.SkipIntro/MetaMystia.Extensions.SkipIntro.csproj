@@ -10,6 +10,7 @@
     <ExtensionModule>true</ExtensionModule>
     <ExtensionModuleId>SkipIntro</ExtensionModuleId>
     <AddonKitProjectLink>true</AddonKitProjectLink>
+    <AddonKitToggle>true</AddonKitToggle>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="BepInEx.PluginInfoProps" PrivateAssets="all" />
