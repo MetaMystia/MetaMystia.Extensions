@@ -17,8 +17,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="../../src/MetaMystia.Extensions.SkipQTE/Text.cs" Link="Text.cs" />
-    <None Include="../../src/MetaMystia.Extensions.SkipQTE/Locales/*.json"
+    <Compile Include="../../src/MetaMystia.Extensions.SkipQTE/Localization/Text.cs" Link="Text.cs" />
+    <None Include="../../src/MetaMystia.Extensions.SkipQTE/Localization/Locales/*.json"
           Link="Locales/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

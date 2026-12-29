@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-using HarmonyLib;
-
 using Common.CharacterUtility;
 using Common.UI;
+
 using DayScene.Input;
 
-namespace MetaMystia.Extensions.SprintControl.Patches;
+using HarmonyLib;
+
+namespace MetaMystia.Extensions.SprintControl;
 
 [HarmonyPatch(typeof(DayScenePlayerInputGenerator))]
 internal static class DaySceneSprintInputPatch

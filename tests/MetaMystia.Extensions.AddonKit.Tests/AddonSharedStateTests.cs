@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Runtime.Loader;
 
 using MetaMystia.Extensions.AddonKit;
+
 using Xunit;
 
 namespace MetaMystia.Extensions.AddonKit.Tests;

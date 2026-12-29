@@ -3,7 +3,7 @@ using HarmonyLib;
 
 using MetaMystia.Network;
 
-namespace MetaMystia.Extensions.SprintControl.Patches;
+namespace MetaMystia.Extensions.SprintControl;
 
 [HarmonyPatch(typeof(Client), nameof(Client.SendMotion))]
 internal static class NetworkMotionPatch

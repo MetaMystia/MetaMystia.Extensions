@@ -50,7 +50,7 @@ namespace MetaMystia.Extensions.Give
     internal static class Plugin
     {
         internal static readonly FakeTexts Texts = new();
-        internal sealed class FakeTexts { internal string Get(TextId id, params object[] args) => id + " " + string.Join(" ", args); }
+        internal sealed class FakeTexts { internal string Get(Text id, params object[] args) => id + " " + string.Join(" ", args); }
     }
 }
 

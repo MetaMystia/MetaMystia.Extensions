@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 using System.Reflection;
-using BepInEx;
+
 using BepInEx.Configuration;
 using BepInEx.Unity.IL2CPP;
+using BepInEx;
+
 using HarmonyLib;
+
 using MetaMystia.Extensions.AddonKit;
 
 namespace MetaMystia.Extensions.SkipQTE;
@@ -16,7 +19,9 @@ public sealed class Plugin : BasePlugin
 
     internal static Plugin Instance { get; private set; } = null!;
     private ConfigEntry<bool> _enabled = null!;
+
     internal bool Enabled => _enabled.Value;
+
     internal bool TrySetEnabled(bool value)
     {
         bool previous = _enabled.Value;
@@ -31,6 +36,7 @@ public sealed class Plugin : BasePlugin
             Log.LogError($"Failed to save SkipQTE configuration: {exception.Message}");
             return false;
         }
+
         return true;
     }
 

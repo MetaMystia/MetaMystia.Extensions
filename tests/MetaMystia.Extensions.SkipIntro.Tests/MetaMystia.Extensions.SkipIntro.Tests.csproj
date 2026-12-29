@@ -17,9 +17,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="../../src/MetaMystia.Extensions.SkipIntro/Text.cs" Link="Text.cs" />
-    <Compile Include="../../src/MetaMystia.Extensions.SkipIntro/SplashPatch.cs" Link="SplashPatch.cs" />
-    <None Include="../../src/MetaMystia.Extensions.SkipIntro/Locales/*.json"
+    <Compile Include="../../src/MetaMystia.Extensions.SkipIntro/Localization/Text.cs" Link="Text.cs" />
+    <Compile Include="../../src/MetaMystia.Extensions.SkipIntro/Patches/SplashPatch.cs" Link="SplashPatch.cs" />
+    <None Include="../../src/MetaMystia.Extensions.SkipIntro/Localization/Locales/*.json"
           Link="Locales/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

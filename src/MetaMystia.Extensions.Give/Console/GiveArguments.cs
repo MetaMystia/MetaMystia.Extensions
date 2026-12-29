@@ -3,7 +3,12 @@ using System.Numerics;
 
 namespace MetaMystia.Extensions.Give;
 
-internal enum GiveArgumentError { None, Syntax, Count }
+internal enum GiveArgumentError
+{
+    None,
+    Syntax,
+    Count
+}
 internal readonly record struct GiveArguments(string? Category, string Name, int Count, GiveArgumentError Error)
 {
     internal static readonly string[] Categories = ["ingredient", "beverage", "food"];

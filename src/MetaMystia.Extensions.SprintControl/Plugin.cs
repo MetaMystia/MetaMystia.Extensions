@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-using BepInEx;
+using System.Reflection;
+
 using BepInEx.Configuration;
 using BepInEx.Unity.IL2CPP;
+using BepInEx;
+
 using HarmonyLib;
 
 using MetaMystia.Extensions.AddonKit;
@@ -12,6 +15,8 @@ namespace MetaMystia.Extensions.SprintControl;
 [BepInDependency("MetaMystia", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
+    internal static readonly LocalizationCatalog<Text> Texts = new(() => GameLanguage.Current);
+
     internal static Plugin Instance { get; private set; } = null!;
 
     private ConfigEntry<float> _sprintMultiplier = null!;
@@ -23,15 +28,15 @@ public sealed class Plugin : BasePlugin
     public override void Load()
     {
         Instance = this;
-        SprintLocalization.Initialize();
+        LocalizationLoader.LoadEmbedded(Texts, Assembly.GetExecutingAssembly(), "MetaMystia.Extensions.SprintControl.Locales.");
         _sprintMultiplier = Config.Bind(
             "SpeedUp",
             "Multiplier",
             SprintMath.DefaultMultiplier,
             new ConfigDescription(
-                SprintLocalization.Get(
+                Texts.Get(
                     AddonLanguage.English,
-                    SprintText.ConfigMultiplierDescription),
+                    Text.ConfigMultiplierDescription),
                 new AcceptableValueRange<float>(SprintMath.MinMultiplier, SprintMath.MaxMultiplier)));
 
         if (!SprintMath.IsValidMultiplier(_sprintMultiplier.Value))
@@ -42,9 +47,7 @@ public sealed class Plugin : BasePlugin
         }
 
         if (!MetaMystiaIntegration.EnsureAvailable(this, MyPluginInfo.PLUGIN_NAME))
-        {
             return;
-        }
 
         var harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
         CommandRegistrationBridge.Install(

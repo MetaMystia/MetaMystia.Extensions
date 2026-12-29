@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+
 namespace MetaMystia.Extensions.SprintControl;
 
-internal enum SprintText
+internal enum Text
 {
     ConfigMultiplierDescription,
     CommandDescription,

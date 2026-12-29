@@ -11,17 +11,21 @@ internal static class GivePager
     internal static void Open(string category, Action<string> output)
     {
         var items = GiveItems.All(category);
-        if (items.Count == 0) { output(Plugin.Texts.Get(TextId.EmptyList)); return; }
+        if (items.Count == 0)
+        {
+            output(Plugin.Texts.Get(Text.EmptyList));
+            return;
+        }
         int pages = (items.Count + PageSize - 1) / PageSize;
         void Show(int page, Action<string> destination)
         {
-            var lines = new List<string> { ConsoleFormat.Header(Plugin.Texts.Get(TextId.ListHeader, category, page + 1, pages)) };
+            var lines = new List<string> { ConsoleFormat.Header(Plugin.Texts.Get(Text.ListHeader, category, page + 1, pages)) };
             lines.AddRange(items.Skip(page * PageSize).Take(PageSize).Select(item => $"  {item.Id}  {ConsoleFormat.Plain(item.Name)}"));
-            lines.Add(ConsoleFormat.Dim(Plugin.Texts.Get(TextId.ListHint)));
+            lines.Add(ConsoleFormat.Dim(Plugin.Texts.Get(Text.ListHint)));
             destination(string.Join("\n", lines));
         }
         InGameConsole.OpenPager(pages, page => Show(page, InGameConsole.LogToConsole),
-            () => InGameConsole.LogToConsole(ConsoleFormat.Dim(Plugin.Texts.Get(TextId.PageBoundary))));
+            () => InGameConsole.LogToConsole(ConsoleFormat.Dim(Plugin.Texts.Get(Text.PageBoundary))));
         Show(0, output);
     }
 }

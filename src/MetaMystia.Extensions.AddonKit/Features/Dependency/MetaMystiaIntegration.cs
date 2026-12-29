@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-using BepInEx;
 using BepInEx.Unity.IL2CPP;
+using BepInEx;
 
 namespace MetaMystia.Extensions.AddonKit;
 

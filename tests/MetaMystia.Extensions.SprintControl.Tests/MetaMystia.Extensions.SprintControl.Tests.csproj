@@ -17,11 +17,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="../../src/MetaMystia.Extensions.SprintControl/Core/*.cs"
-             Link="Core/%(Filename)%(Extension)" />
-    <Compile Include="../../src/MetaMystia.Extensions.SprintControl/Localization/SprintText.cs"
-             Link="Localization/SprintText.cs" />
-    <None Include="../../src/MetaMystia.Extensions.SprintControl/Locales/*.json"
+    <Compile Include="../../src/MetaMystia.Extensions.SprintControl/Runtime/SprintMath.cs"
+             Link="SprintMath.cs" />
+    <Compile Include="../../src/MetaMystia.Extensions.SprintControl/Localization/Text.cs"
+             Link="Text.cs" />
+    <None Include="../../src/MetaMystia.Extensions.SprintControl/Localization/Locales/*.json"
           Link="Locales/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 using MetaMystia.ConsoleSystem;
+
 using Xunit;
 
 namespace MetaMystia.Extensions.Give.Tests;

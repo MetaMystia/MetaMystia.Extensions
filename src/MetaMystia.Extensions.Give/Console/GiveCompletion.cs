@@ -13,7 +13,8 @@ internal static class GiveCompletion
     [HarmonyPostfix]
     internal static void Complete_Postfix(string text, ref CompletionResult? __result)
     {
-        if (!text.StartsWith("/give ", StringComparison.OrdinalIgnoreCase)) return;
+        if (!text.StartsWith("/give ", StringComparison.OrdinalIgnoreCase))
+            return;
         var words = new List<string>();
         var value = new StringBuilder();
         bool quoted = false;
@@ -21,18 +22,29 @@ internal static class GiveCompletion
         for (int i = 1; i < text.Length; i++)
         {
             char c = text[i];
-            if (c == '"') { quoted = !quoted; continue; }
+            if (c == '"')
+            {
+                quoted = !quoted;
+                continue;
+            }
             if (c == ' ' && !quoted)
             {
-                if (value.Length > 0) { words.Add(value.ToString()); value.Clear(); }
+                if (value.Length > 0)
+                {
+                    words.Add(value.ToString());
+                    value.Clear();
+                }
                 start = i + 1;
             }
-            else value.Append(c);
+            else
+                value.Append(c);
         }
         string partial = value.ToString();
-        if (words.Count < 2 || !words[0].Equals("give", StringComparison.OrdinalIgnoreCase)) return;
+        if (words.Count < 2 || !words[0].Equals("give", StringComparison.OrdinalIgnoreCase))
+            return;
         string action = words[1].ToLowerInvariant();
-        if (action is not ("add" or "set" or "list")) return;
+        if (action is not ("add" or "set" or "list"))
+            return;
         var args = words.Skip(2).ToArray();
         var candidates = new List<Suggestion>();
         string? usage = __result?.Usage;
@@ -50,11 +62,12 @@ internal static class GiveCompletion
         {
             bool hasCategory = args.Length > 0 && GiveItems.Categories.Contains(args[0], StringComparer.OrdinalIgnoreCase);
             int objectIndex = hasCategory ? 1 : 0;
-            string categoryHint = hasCategory ? args[0] : Plugin.Texts.Get(TextId.OptionalCategory);
-            usage = ConsoleFormat.Plain(Plugin.Texts.Get(action == "add" ? TextId.AddUsage : TextId.SetUsage, categoryHint));
+            string categoryHint = hasCategory ? args[0] : Plugin.Texts.Get(Text.OptionalCategory);
+            usage = ConsoleFormat.Plain(Plugin.Texts.Get(action == "add" ? Text.AddUsage : Text.SetUsage, categoryHint));
             if (args.Length == objectIndex)
             {
-                if (args.Length == 0) candidates.AddRange(Categories(appendSpace: true));
+                if (args.Length == 0)
+                    candidates.AddRange(Categories(appendSpace: true));
                 if (GiveItems.Ready)
                 {
                     string? category = hasCategory ? args[0] : null;
@@ -71,7 +84,8 @@ internal static class GiveCompletion
                     foreach (var item in items)
                     {
                         if (numeric ? !item.Id.ToString().StartsWith(partial, StringComparison.OrdinalIgnoreCase)
-                            : !item.Name.Contains(partial, StringComparison.OrdinalIgnoreCase)) continue;
+                            : !item.Name.Contains(partial, StringComparison.OrdinalIgnoreCase))
+                            continue;
                         candidates.Add(new Suggestion(item.Name, $"{item.Category} {item.Id}", action == "set")
                         {
                             InsertText = category == null ? $"{item.Category} {item.Id}" : item.Id.ToString()
@@ -101,7 +115,11 @@ internal static class GiveCompletion
         if (filtered.Count(c => Unquote(c.Label).Equals(partial, StringComparison.OrdinalIgnoreCase)) == 1)
         {
             filtered.Clear();
-            if (action == "add") { __result = null; return; }
+            if (action == "add")
+            {
+                __result = null;
+                return;
+            }
         }
         __result = new CompletionResult(start, filtered, usage) { SubmitWhenUnengaged = submitWhenUnengaged };
     }
@@ -114,9 +132,9 @@ internal static class GiveCompletion
 
     private static IEnumerable<Suggestion> Categories(bool appendSpace)
     {
-        yield return new Suggestion("ingredient", Plugin.Texts.Get(TextId.IngredientCategory), appendSpace);
-        yield return new Suggestion("beverage", Plugin.Texts.Get(TextId.BeverageCategory), appendSpace);
-        yield return new Suggestion("food", Plugin.Texts.Get(TextId.FoodCategory), appendSpace);
+        yield return new Suggestion("ingredient", Plugin.Texts.Get(Text.IngredientCategory), appendSpace);
+        yield return new Suggestion("beverage", Plugin.Texts.Get(Text.BeverageCategory), appendSpace);
+        yield return new Suggestion("food", Plugin.Texts.Get(Text.FoodCategory), appendSpace);
     }
 
     private static string Unquote(string value) => value.Trim('"');

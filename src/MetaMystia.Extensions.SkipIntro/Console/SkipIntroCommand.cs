@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-using System.CommandLine;
 using System.CommandLine.Completions;
 using System.CommandLine.Invocation;
+using System.CommandLine;
 
 using MetaMystia.ConsoleSystem;
 
-namespace MetaMystia.Extensions.SkipQTE;
+namespace MetaMystia.Extensions.SkipIntro;
 
-internal static class SkipQTECommand
+internal static class SkipIntroCommand
 {
     internal static void Register(RootCommand root, Plugin plugin)
     {
         if (root.Children.OfType<Command>().Any(command =>
-                command.Name.Equals("skipqte", StringComparison.OrdinalIgnoreCase)))
+                command.Name.Equals("skipintro", StringComparison.OrdinalIgnoreCase)))
             return;
 
         var argument = new Argument<string>("state", () => "")
@@ -24,7 +24,7 @@ internal static class SkipQTECommand
             new CompletionItem("on", detail: Plugin.Texts.Get(Text.CompletionOn)),
             new CompletionItem("off", detail: Plugin.Texts.Get(Text.CompletionOff))
         ]);
-        var command = new Command("skipqte", Plugin.Texts.Get(Text.CommandDescription)) { argument };
+        var command = new Command("skipintro", Plugin.Texts.Get(Text.CommandDescription)) { argument };
         command.SetHandler(context => Handle(context, argument, plugin));
         root.AddCommand(command);
     }
@@ -52,7 +52,5 @@ internal static class SkipQTECommand
         }
 
         context.Log(ConsoleFormat.Ok(Plugin.Texts.Get(enabled ? Text.Enabled : Text.Disabled)));
-        if (enabled)
-            QTEState.IsOnline();
     }
 }

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-namespace MetaMystia.Extensions.SprintControl.Patches;
+namespace MetaMystia.Extensions.SprintControl;
 
 [AttributeUsage(AttributeTargets.Method)]
 internal sealed class IcfFoldedAttribute(string reason) : Attribute

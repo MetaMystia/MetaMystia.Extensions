@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Threading;
 
 using BepInEx.Logging;
+
 using HarmonyLib;
 
 namespace MetaMystia.Extensions.AddonKit;
@@ -50,7 +51,8 @@ public static class AddonTelemetry
         Action<string, string, ManualLogSource> dispatch;
         lock (state)
         {
-            if (state.ContainsKey(DispatchKey)) return;
+            if (state.ContainsKey(DispatchKey))
+                return;
             if (!___isRunEventEnabled || PluginManager.DEBUG)
                 dispatch = (_, _, _) => { };
             else
@@ -66,7 +68,8 @@ public static class AddonTelemetry
                 ? ((Dictionary<string, (string Version, ManualLogSource Log)>)value).ToArray() : [];
             state.Remove(PendingKey);
         }
-        foreach (var item in pending) dispatch(item.Key, item.Value.Version, item.Value.Log);
+        foreach (var item in pending)
+            dispatch(item.Key, item.Value.Version, item.Value.Log);
     }
 
     internal static void BuildTrackingUrl_Prefix(Dictionary<string, string> parameters)

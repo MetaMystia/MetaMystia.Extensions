@@ -4,8 +4,8 @@ using System.Reflection;
 
 using HarmonyLib;
 
-using MetaMystia.ConsoleSystem;
 using MetaMystia.ConsoleSystem.Commands;
+using MetaMystia.ConsoleSystem;
 
 using UnityEngine;
 
@@ -42,10 +42,12 @@ public static class CommandRegistrationBridge
             if (!state.TryGetValue(RegistrationsKey, out var value))
                 state[RegistrationsKey] = value = new List<Action<RootCommand>>();
             var registrations = (List<Action<RootCommand>>)value;
-            if (!registrations.Contains(registration)) registrations.Add(registration);
+            if (!registrations.Contains(registration))
+                registrations.Add(registration);
             existingRoot = state.GetValueOrDefault(RootKey) as RootCommand;
         }
-        if (existingRoot != null) registration(existingRoot);
+        if (existingRoot != null)
+            registration(existingRoot);
     }
 
     private static void ApplyRegisteredCommands(RootCommand root)
@@ -58,7 +60,8 @@ public static class CommandRegistrationBridge
             callbacks = state.TryGetValue(RegistrationsKey, out var value)
                 ? ((List<Action<RootCommand>>)value).ToArray() : [];
         }
-        foreach (var callback in callbacks) callback(root);
+        foreach (var callback in callbacks)
+            callback(root);
     }
 
 #if ADDONKIT_PROJECT_LINK
@@ -68,7 +71,8 @@ public static class CommandRegistrationBridge
         var state = AddonSharedState.Data;
         lock (state)
         {
-            if (state.ContainsKey(LinkPatchKey)) return;
+            if (state.ContainsKey(LinkPatchKey))
+                return;
             MethodInfo target = AccessTools.Method(typeof(LinkCommands), nameof(LinkCommands.Register))
                 ?? throw new MissingMethodException(typeof(LinkCommands).FullName, nameof(LinkCommands.Register));
             MethodInfo postfix = AccessTools.Method(typeof(CommandRegistrationBridge), nameof(AddProjectLink))

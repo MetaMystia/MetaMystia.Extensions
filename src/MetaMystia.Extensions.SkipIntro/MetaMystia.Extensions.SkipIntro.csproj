@@ -26,6 +26,6 @@
     <Reference Include="UnityEngine.CoreModule" HintPath="$(BepInExPath)/interop/UnityEngine.CoreModule.dll" Private="false" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Locales/*.json" />
+    <EmbeddedResource Include="Localization/Locales/*.json" LogicalName="MetaMystia.Extensions.SkipIntro.Locales.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

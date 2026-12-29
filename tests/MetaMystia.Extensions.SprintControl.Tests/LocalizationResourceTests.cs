@@ -47,9 +47,9 @@ public sealed partial class LocalizationResourceTests
     }
 
     [Fact]
-    public void AllLocalesDefineEverySprintTextKey()
+    public void AllLocalesDefineEveryTextKey()
     {
-        HashSet<string> expected = Enum.GetNames<SprintText>().ToHashSet();
+        HashSet<string> expected = Enum.GetNames<Text>().ToHashSet();
 
         foreach (Dictionary<string, string> dictionary in LoadLocales())
             Assert.Equal(expected, dictionary.Keys.ToHashSet());

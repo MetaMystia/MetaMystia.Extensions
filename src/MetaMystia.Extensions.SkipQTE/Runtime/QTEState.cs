@@ -1,16 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 using System.Collections;
 
-using BepInEx.Unity.IL2CPP.Utils.Collections;
-using HarmonyLib;
+using GameData.RunTime.Common;
+
 using Il2CppInterop.Runtime;
 
-using Cysharp.Threading.Tasks;
-using GameData.RunTime.Common;
 using MetaMystia.Multiplayer;
 using MetaMystia.UI;
+
 using NightScene.EventUtility;
-using NightScene.UI;
+
 using UnityEngine;
 
 namespace MetaMystia.Extensions.SkipQTE;
@@ -64,80 +63,5 @@ internal static class QTEState
         _patience?.Invoke();
         _delivery?.Invoke();
         _evaluation = _patience = _delivery = null;
-    }
-}
-
-[HarmonyPatch(typeof(NightScene.EventUtility.EventManager))]
-internal static class EventManagerPatch
-{
-    [HarmonyPatch(nameof(EventManager.StartGuestSpawningAndTiming))]
-    [HarmonyPostfix]
-    private static void StartGuestSpawningAndTiming_Postfix(EventManager __instance)
-    {
-        __instance.StartCoroutine(QTEState.Maintain(__instance).WrapToIl2Cpp());
-    }
-}
-
-[HarmonyPatch(typeof(NightScene.UI.WorkSceneSustainedPannel))]
-internal static class WorkSceneSustainedPannelPatch
-{
-    private static bool _startingCookQte;
-
-    [HarmonyPatch(nameof(WorkSceneSustainedPannel.OpenQTEPanelForCook))]
-    [HarmonyPrefix]
-    private static void OpenQTEPanelForCook_Prefix()
-    {
-        _startingCookQte = Plugin.Instance.Enabled;
-    }
-
-    [HarmonyPatch(nameof(WorkSceneSustainedPannel.OpenQTEPanelForCook))]
-    [HarmonyPostfix]
-    private static void OpenQTEPanelForCook_Postfix()
-    {
-        _startingCookQte = false;
-    }
-
-    [HarmonyPatch(nameof(WorkSceneSustainedPannel.OpenQTEPanelInternalAsync))]
-    [HarmonyPrefix]
-    private static bool OpenQTEPanelInternalAsync_Prefix(ref UniTask<float> __result)
-    {
-        if (!_startingCookQte)
-            return true;
-
-        _startingCookQte = false;
-        __result = new UniTask<float>(1f);
-        return false;
-    }
-}
-
-[HarmonyPatch(typeof(MetaMystia.Multiplayer.GameSession))]
-internal static class GameSessionPatch
-{
-    [HarmonyPatch(nameof(GameSession.StartHost))]
-    [HarmonyPostfix]
-    private static void StartHost_Postfix()
-    {
-        QTEState.IsOnline();
-    }
-
-    [HarmonyPatch(nameof(GameSession.Connect))]
-    [HarmonyPostfix]
-    private static void Connect_Postfix()
-    {
-        QTEState.IsOnline();
-    }
-
-    [HarmonyPatch(nameof(GameSession.ConnectOfficial))]
-    [HarmonyPostfix]
-    private static void ConnectOfficial_Postfix()
-    {
-        QTEState.IsOnline();
-    }
-
-    [HarmonyPatch(nameof(GameSession.Stop))]
-    [HarmonyPostfix]
-    private static void Stop_Postfix()
-    {
-        QTEState.IsOnline();
     }
 }

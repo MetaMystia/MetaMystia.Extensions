@@ -49,7 +49,7 @@ public sealed partial class LocalizationResourceTests
     [Fact]
     public void AllLocalesDefineEveryTextKey()
     {
-        HashSet<string> expected = Enum.GetNames<TextId>().ToHashSet();
+        HashSet<string> expected = Enum.GetNames<Text>().ToHashSet();
 
         foreach (Dictionary<string, string> dictionary in LoadLocales())
             Assert.Equal(expected, dictionary.Keys.ToHashSet());

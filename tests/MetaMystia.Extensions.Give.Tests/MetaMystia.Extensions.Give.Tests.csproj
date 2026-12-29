@@ -18,11 +18,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="../../src/MetaMystia.Extensions.Give/GivePager.cs" Link="GivePager.cs" />
-    <Compile Include="../../src/MetaMystia.Extensions.Give/GiveCompletion.cs" Link="GiveCompletion.cs" />
-    <Compile Include="../../src/MetaMystia.Extensions.Give/GiveArguments.cs" Link="GiveArguments.cs" />
-    <Compile Include="../../src/MetaMystia.Extensions.Give/TextId.cs" Link="TextId.cs" />
-    <None Include="../../src/MetaMystia.Extensions.Give/Locales/*.json"
+    <Compile Include="../../src/MetaMystia.Extensions.Give/Console/GivePager.cs" Link="GivePager.cs" />
+    <Compile Include="../../src/MetaMystia.Extensions.Give/Console/GiveCompletion.cs" Link="GiveCompletion.cs" />
+    <Compile Include="../../src/MetaMystia.Extensions.Give/Console/GiveArguments.cs" Link="GiveArguments.cs" />
+    <Compile Include="../../src/MetaMystia.Extensions.Give/Localization/Text.cs" Link="Text.cs" />
+    <None Include="../../src/MetaMystia.Extensions.Give/Localization/Locales/*.json"
           Link="Locales/%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

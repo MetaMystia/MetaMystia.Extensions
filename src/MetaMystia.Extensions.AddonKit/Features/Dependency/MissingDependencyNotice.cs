@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-using BepInEx;
 using BepInEx.Unity.IL2CPP;
+using BepInEx;
+
 using UnityEngine;
 
 namespace MetaMystia.Extensions.AddonKit;
@@ -122,8 +123,10 @@ internal static class MissingDependencyNoticeState
         get => AddonSharedState.Data.GetValueOrDefault(InstanceKey) as UnityEngine.Object;
         set
         {
-            if (value == null) AddonSharedState.Data.Remove(InstanceKey);
-            else AddonSharedState.Data[InstanceKey] = value;
+            if (value == null)
+                AddonSharedState.Data.Remove(InstanceKey);
+            else
+                AddonSharedState.Data[InstanceKey] = value;
         }
     }
 

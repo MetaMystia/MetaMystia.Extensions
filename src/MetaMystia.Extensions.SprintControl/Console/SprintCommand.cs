@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-using System.CommandLine;
 using System.CommandLine.Completions;
 using System.CommandLine.Invocation;
+using System.CommandLine;
 
 using MetaMystia.ConsoleSystem;
 
@@ -18,16 +18,16 @@ internal static class SprintCommand
         var multiplierArgument = new Argument<string>("multiplier", () => "")
         {
             Arity = ArgumentArity.ZeroOrOne,
-            Description = SprintLocalization.Get(
-                SprintText.ArgumentHint,
+            Description = Plugin.Texts.Get(
+                Text.ArgumentHint,
                 SprintMath.FormatMultiplier(SprintMath.MinMultiplier),
                 SprintMath.FormatMultiplier(SprintMath.MaxMultiplier))
         }.AddCompletions((CompletionContext _) =>
             new[] { "reset", "1", "1.5", "2", "2.5", "3" }.Select(value =>
                 new CompletionItem(value, detail: value == "reset"
-                    ? SprintLocalization.Get(SprintText.CompletionReset, SprintMath.FormatMultiplier(SprintMath.DefaultMultiplier))
-                    : SprintLocalization.Get(SprintText.CompletionMultiplier, value))));
-        var sprintCommand = new Command("sprint", SprintLocalization.Get(SprintText.CommandDescription))
+                    ? Plugin.Texts.Get(Text.CompletionReset, SprintMath.FormatMultiplier(SprintMath.DefaultMultiplier))
+                    : Plugin.Texts.Get(Text.CompletionMultiplier, value))));
+        var sprintCommand = new Command("sprint", Plugin.Texts.Get(Text.CommandDescription))
         {
             multiplierArgument
         };
@@ -53,13 +53,13 @@ internal static class SprintCommand
             if (!plugin.TryResetSprintMultiplier())
             {
                 context.Log(ConsoleFormat.Err(
-                    SprintLocalization.Get(SprintText.ConfigSaveFailed)));
+                    Plugin.Texts.Get(Text.ConfigSaveFailed)));
                 return;
             }
 
             context.Log(ConsoleFormat.Ok(
-                SprintLocalization.Get(
-                    SprintText.ResetSuccess,
+                Plugin.Texts.Get(
+                    Text.ResetSuccess,
                     SprintMath.FormatMultiplier(plugin.SprintMultiplier))));
             return;
         }
@@ -67,8 +67,8 @@ internal static class SprintCommand
         if (!SprintMath.TryParseMultiplier(raw, out float multiplier))
         {
             context.Log(ConsoleFormat.Err(
-                SprintLocalization.Get(
-                    SprintText.InvalidMultiplier,
+                Plugin.Texts.Get(
+                    Text.InvalidMultiplier,
                     raw,
                     SprintMath.FormatMultiplier(SprintMath.MinMultiplier),
                     SprintMath.FormatMultiplier(SprintMath.MaxMultiplier))));
@@ -78,24 +78,24 @@ internal static class SprintCommand
         if (!plugin.TrySetSprintMultiplier(multiplier))
         {
             context.Log(ConsoleFormat.Err(
-                SprintLocalization.Get(SprintText.ConfigSaveFailed)));
+                Plugin.Texts.Get(Text.ConfigSaveFailed)));
             return;
         }
 
         context.Log(ConsoleFormat.Ok(
-            SprintLocalization.Get(
-                SprintText.SetSuccess,
+            Plugin.Texts.Get(
+                Text.SetSuccess,
                 SprintMath.FormatMultiplier(plugin.SprintMultiplier))));
     }
 
     private static void PrintUsage(InvocationContext context, Plugin plugin)
     {
-        context.Log(ConsoleFormat.Header(SprintLocalization.Get(SprintText.UsageHeader)));
+        context.Log(ConsoleFormat.Header(Plugin.Texts.Get(Text.UsageHeader)));
         context.Log(ConsoleFormat.SubCmd(
             "/sprint",
-            SprintLocalization.Get(SprintText.UsageArguments),
-            SprintLocalization.Get(
-                SprintText.UsageLine,
+            Plugin.Texts.Get(Text.UsageArguments),
+            Plugin.Texts.Get(
+                Text.UsageLine,
                 SprintMath.FormatMultiplier(plugin.SprintMultiplier),
                 SprintMath.FormatMultiplier(SprintMath.MinMultiplier),
                 SprintMath.FormatMultiplier(SprintMath.MaxMultiplier))));
